@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Dan Duyser Digital">
+  <title>Dan Duyser Digital — icon, sub-20 px tier</title>
+  <rect width="100" height="100" rx="14" fill="#F6F4EC"></rect>
+  <g transform="translate(50,50) scale(0.44)">
+    <path fill="#3E6350" d="M0 -100 L87 -50 L87 50 L0 100 L-87 50 L-87 -50 Z"></path>
+    <g fill="none" stroke="#F6F4EC" stroke-width="16" stroke-linejoin="round"><path d="M0 0 L0 100"></path><path d="M-87 -50 L0 0 L87 -50"></path></g>
+  </g>
+</svg>

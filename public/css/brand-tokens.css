@@ -1,0 +1,30 @@
+:root {
+  /* Colour */
+  --ddd-paper:            #F6F4EC;
+  --ddd-surface-2:        #FBFAF6;
+  --ddd-surface-3:        #FFFFFF;
+  --ddd-charcoal:         #2A2E29;
+  --ddd-charcoal-muted:   #5B6B60;
+  --ddd-charcoal-soft:    #726B5C;
+  --ddd-green:            #3E6350;
+  --ddd-green-deep:       #22322A;
+  --ddd-green-soft:       #6E9C7C;
+  --ddd-gold:             #B49650;  /* Define facet + non-text only */
+  --ddd-gold-ink:         #7A5F26;  /* gold as text on light surfaces */
+  --ddd-border:           rgba(42, 46, 41, 0.12);
+
+  /* Type */
+  --ddd-font-display:     'Newsreader', Georgia, serif;
+  --ddd-font-ui:          'Inter', 'Helvetica Neue', sans-serif;
+  --ddd-font-mono:        'IBM Plex Mono', ui-monospace, monospace;
+  --ddd-logotype-weight:  500;
+  --ddd-logotype-track:   0.2em;
+  --ddd-descriptor-track: 0.24em;
+
+  /* Logo geometry */
+  --ddd-mark-ratio:       188 / 214;
+  --ddd-mark-stroke:      14;   /* artboard units */
+  --ddd-clear-space:      0.15; /* × mark width, all sides */
+  --ddd-mark-min:         20px;
+  --ddd-favicon-min:      16px;
+}

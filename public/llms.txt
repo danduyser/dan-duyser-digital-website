@@ -1,0 +1,31 @@
+# Dan Duyser Digital
+
+> Dan Duyser Digital is an independent digital strategy and web design practice helping established small businesses, nonprofits, independent service providers, and community organizations improve websites that no longer reflect the quality of their work.
+
+Dan Duyser provides direct, owner-led support across digital strategy, messaging, positioning, user experience, website design and development, local SEO foundations, conversion, and ongoing digital improvement.
+
+The practice is based in Wisconsin and works with clients locally and remotely.
+
+## Primary page
+
+- [Dan Duyser Digital](https://danduyserdigital.com/): Overview of services, approach, professional background, and contact information.
+
+## Services
+
+- Website Clarity & Strategy: Audits, discovery, positioning, customer journeys, messaging review, and prioritized recommendations.
+- Website Design & Build: Website strategy, structure, messaging direction, UX, visual design, responsive development, SEO foundations, conversion foundations, and launch support.
+- Ongoing Website Advisory: Focused website, funnel, content, SEO, conversion, technical, and vendor guidance.
+
+## Approach
+
+- Discover: Understand the business, audience, goals, current website, and important gaps.
+- Define: Clarify the message, priorities, structure, and direction before committing to a solution.
+- Deliver: Build or improve the right solution and help bring it live.
+
+## About Dan Duyser
+
+Dan has more than 15 years of experience across digital strategy, product, e-commerce, marketing, UX, and digital delivery. Clients work directly with him throughout the engagement.
+
+## Policies
+
+- [Privacy](https://danduyserdigital.com/privacy/): Information about contact-form data, Netlify Web Analytics, hosting, retention, and privacy choices.

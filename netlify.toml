@@ -1,0 +1,22 @@
+# Netlify build settings for danduyserdigital.com.
+#
+# This repo's root also holds HANDOFF.md, IMAGES.md, README.md, and
+# build.py itself -- project documentation and the generator, not site
+# pages. Only public/ (produced fresh by `python3 build.py`) should ever be
+# deployed, so HANDOFF.md and IMAGES.md are never reachable as public URLs.
+#
+# If the Netlify dashboard's site settings currently have a manually-set
+# "Publish directory" (e.g. "/" or blank), a UI-set value can take
+# precedence over this file depending on how the site was first configured.
+# After deploying this, double-check Site settings -> Build & deploy ->
+# Build settings in the Netlify dashboard and confirm Publish directory
+# reads "public" -- update it by hand there if it still shows something else.
+
+[build]
+  command = "python3 build.py"
+  publish = "public"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Content-Type = "image/x-icon"

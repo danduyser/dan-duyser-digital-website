@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-107 -107 214 214" width="214" height="214" role="img" aria-label="Dan Duyser Digital">
+  <title>Dan Duyser Digital — square icon</title>
+  <defs><path id="d" fill-rule="evenodd" d="M10 8 H48 A42 42 0 0 1 48 92 H10 Z M32 30 H48 A20 20 0 0 1 48 70 H32 Z"></path></defs>
+  <g fill="none" stroke="#3E6350" stroke-width="14" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M0 -100 L87 -50 L87 50 L0 100 L-87 50 L-87 -50 Z"></path>
+    <path d="M0 0 L0 100"></path>
+    <path d="M-87 -50 L0 0 L87 -50"></path>
+  </g>
+  <use href="#d" fill="#3E6350" transform="matrix(0.6612,0.38,0,0.76,-76.56,-32)"></use>
+  <use href="#d" fill="#3E6350" transform="matrix(0.6612,-0.38,0,0.76,10.44,6)"></use>
+  <use href="#d" fill="#3E6350" transform="matrix(0.6612,-0.38,0.6612,0.38,-66.12,-50)"></use>
+</svg>

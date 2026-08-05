@@ -1,0 +1,12 @@
+{
+  "name": "Dan Duyser Digital",
+  "short_name": "DDD",
+  "start_url": "/",
+  "icons": [
+    { "src": "/assets/ddd-app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/ddd-app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "display": "standalone",
+  "background_color": "#F6F4EC",
+  "theme_color": "#F6F4EC"
+}
