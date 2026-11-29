@@ -739,3 +739,14 @@ a:hover { color: var(--ddd-green-deep); }
   .about-grid { grid-template-columns: 236px minmax(0, 1fr); gap: 48px; }
   .about-photo { width: 236px; height: 236px; align-self: start; justify-self: start; }
 }
+
+.case-study figure { margin: 24px 0; }
+.case-study figure img { display: block; width: 100%; height: auto; }
+.case-study figcaption { margin-top: 8px; font-size: .875rem; }
+.case-study-pair { display: grid; gap: 24px; margin: 24px 0; }
+.case-study-pair figure { margin: 0; }
+.case-study-details figure:first-child img { width: min(100%, 280px); }
+@media (min-width: 700px) {
+  .case-study-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-study-details { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); }
+}

@@ -9,6 +9,7 @@ the nav / head / footer stay in sync across pages.
 Adding /work later: add an entry to NAV and a new page dict to PAGES.
 """
 
+from pathlib import Path
 import os
 import re
 import shutil
@@ -1023,6 +1024,14 @@ PAGES = [
         "description": "Website strategy, messaging, design, development, and SEO for established small businesses, nonprofits, and independent service providers in Milwaukee and nationwide.",
         "schema": SCHEMA_HOME,
         "body": HOME_BODY,
+    },
+    {
+        "file": "work/color-by-merin/index.html",
+        "path": "/work/color-by-merin/",
+        "title": "Color by Merin Case Study &mdash; Dan Duyser Digital",
+        "description": "How Dan Duyser Digital aligned Color by Merin’s identity and website with the name clients already knew.",
+        "noindex": True,
+        "body": (Path(__file__).resolve().parent / "case-studies/color-by-merin.html").read_text(encoding="utf-8"),
     },
     {
         "file": "privacy/index.html",
