@@ -44,8 +44,82 @@
       show(toggle.getAttribute("aria-checked") === "true" ? "before" : "after");
     });
     show("after");
+    comparison.classList.add("is-enhanced");
     toggle.hidden = false;
   });
+
+  /* Case study callouts: one anchored, dismissible note at a time. All notes
+     remain available in the expanded disclosure when JS is unavailable. */
+  var activeNote = null;
+  function closeNote(restoreFocus) {
+    if (!activeNote) { return; }
+    var previous = activeNote;
+    activeNote = null;
+    previous.panel.hidden = true;
+    previous.marker.setAttribute("aria-expanded", "false");
+    if (restoreFocus) { previous.marker.focus({preventScroll:true}); }
+  }
+  function placeNote() {
+    if (!activeNote) { return; }
+    var marker = activeNote.marker.getBoundingClientRect();
+    var panel = activeNote.panel;
+    var margin = 12, gap = 6;
+    var w = document.documentElement.clientWidth;
+    var h = document.documentElement.clientHeight;
+    // Prefer below the marker; flip above if the viewport has more space.
+    var x = Math.min(Math.max(marker.left + marker.width/2 - panel.offsetWidth/2,margin),w-panel.offsetWidth-margin);
+    var below = marker.bottom+gap;
+    var above = marker.top-gap-panel.offsetHeight;
+    var y = below+panel.offsetHeight <= h-margin ? below :
+      (above >= margin ? above : Math.max(margin,h-panel.offsetHeight-margin));
+    panel.style.left = Math.max(margin,x)+"px";
+    panel.style.top = y+"px";
+  }
+  document.querySelectorAll("[data-case-chapter]").forEach(function (chapter) {
+    var markers = chapter.querySelectorAll("[data-case-marker]");
+    var panel = chapter.querySelector("[data-case-popover]");
+    var disclosure = chapter.querySelector("[data-case-notes]");
+    if (!markers.length || !panel || !disclosure) { return; }
+    chapter.classList.add("is-enhanced");
+    disclosure.open = false;
+    markers.forEach(function (marker) {
+      marker.hidden = false;
+      marker.addEventListener("click",function () {
+        if (activeNote && activeNote.marker === marker) { closeNote(true); return; }
+        closeNote(false);
+        var note = document.getElementById(chapter.getAttribute("aria-labelledby")+"-note-"+marker.dataset.caseMarker);
+        if (!note) { return; }
+        panel.querySelector("[data-case-popover-title]").textContent = note.querySelector("strong").textContent;
+        panel.querySelector("[data-case-popover-copy]").textContent = note.querySelector("p").textContent;
+        activeNote = {marker:marker,panel:panel};
+        marker.setAttribute("aria-expanded","true");
+        panel.hidden = false;
+        placeNote();
+        panel.focus({preventScroll:true});
+      });
+    });
+    panel.querySelector("[data-case-close]").addEventListener("click",function () { closeNote(true); });
+  });
+  if (document.querySelector("[data-case-chapter].is-enhanced")) {
+    document.querySelectorAll("[data-case-hint]").forEach(function (hint) { hint.hidden = false; });
+    document.addEventListener("click",function (e) {
+      if (activeNote && !activeNote.panel.contains(e.target) && !activeNote.marker.contains(e.target)) {
+        closeNote(false);
+      }
+    });
+    document.addEventListener("keydown",function (e) {
+      if (e.key === "Escape" && activeNote) { closeNote(true); }
+    });
+    // Keep the note attached while the marker is visible. Dismiss once it
+    // scrolls off screen instead of leaving a floating orphan on the page.
+    window.addEventListener("scroll",function () {
+      if (!activeNote) { return; }
+      var rect=activeNote.marker.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > document.documentElement.clientHeight) { closeNote(false); }
+      else { placeNote(); }
+    },{passive:true});
+    window.addEventListener("resize",placeNote);
+  }
 
   /* ---------- contact form ---------- */
   var form = document.querySelector("[data-validate]");

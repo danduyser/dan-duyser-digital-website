@@ -44,7 +44,7 @@ PROJECTS = [
                 "layout": "duo",
                 "visuals": [
                     {"kind":"brand", "src":CASES+"merin-brand-evolution.webp", "w":792,"h":122, "alt":"The previous Merin Minch logo alongside the Color by Merin wordmark."},
-                    {"src": CASES+"merin-story.webp", "mobile":CASES+"merin-story-mobile.webp", "w":1350,"h":632,"alt":"Merin’s About page introducing her approach to personal color analysis alongside her portrait.", "baked":True},
+                    {"src": CASES+"merin-story.webp", "mobile":CASES+"merin-story-mobile.webp", "w":1350,"h":632,"alt":"Merin’s About page introducing her approach to personal color analysis alongside her portrait.", "baked":True, "markers":[(3,48.07,23.18),(4,49.07,89.16)], "mobile_markers":[(3,94.78,9.33),(4,95.78,91.53)]},
                 ],
                 "notes": [
                     ("Build on the name she already used", "Make Color by Merin the primary brand, with a consistent visual identity and matching domain that connect her website to the presence she had established on social media."),
@@ -58,8 +58,8 @@ PROJECTS = [
                 "intro": "Many people have never had their colors analyzed. The website meets them where they are.",
                 "layout": "stacked",
                 "visuals": [
-                    {"src":CASES+"merin-experience.webp","mobile":CASES+"merin-experience-mobile.webp","w":1600,"h":894,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","baked":True},
-                    {"src":CASES+"merin-three-steps.webp","mobile":CASES+"merin-three-steps-mobile.webp","w":1600,"h":289,"alt":"Three-step overview: choose your format, discover your colors, put your palette to work.","baked":True},
+                    {"src":CASES+"merin-experience.webp","mobile":CASES+"merin-experience-mobile.webp","w":1600,"h":894,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","baked":True,"markers":[(1,95.91,16.11),(2,4.09,8.17)],"mobile_markers":[(1,90.67,78.93),(2,9.28,11.66)]},
+                    {"src":CASES+"merin-three-steps.webp","mobile":CASES+"merin-three-steps-mobile.webp","w":1600,"h":289,"alt":"Three-step overview: choose your format, discover your colors, put your palette to work.","baked":True,"markers":[(3,3.12,22.84)],"mobile_markers":[(3,9.28,7.83)]},
                 ],
                 "notes": [
                     ("Address an unspoken concern", "Explaining what color analysis is—and what it is not—helps people understand the value before booking."),
@@ -85,11 +85,13 @@ PROJECTS = [
         ],
         "seo_intro":"Search strategy informed the site's structure, messaging and content from the start—not as an afterthought at launch.",
         "seo_discovery": {
+            "query":"personal color analysis Milwaukee",
             "domain":"colorbymerin.com",
             "name":"Color by Merin",
             "description":"Personal color analysis in Milwaukee and Chicago, with virtual sessions available. Explore the services and find the experience that fits you.",
             "category":"Personal color analysis",
             "area":"Milwaukee + Chicago · Virtual sessions available",
+            "profile":True,
         },
         "seo": [
             ("Structure", "Dedicated services, pricing and FAQ content make it easier for people to find the information they need."),
@@ -149,6 +151,12 @@ PROJECTS = [
             },
         ],
         "seo_intro":"The site was built around the services and locations prospective clients search for, with technical foundations to support discoverability when the site is indexed.",
+        "seo_discovery":{
+            "query":"landscape lighting design Milwaukee",
+            "domain":"artislux.us",
+            "name":"ArtisLux",
+            "description":"Thoughtful landscape lighting design and installation for homes in Milwaukee, Lake Country and Southeast Wisconsin. Explore the work and begin a conversation.",
+        },
         "seo": [
             ("Structure", "Separate services, portfolio and FAQ pages each address a different part of the homeowner’s research."),
             ("Messaging", "Page titles and descriptions name landscape lighting and relevant service areas, including Milwaukee and Lake Country."),
@@ -184,7 +192,15 @@ def notes(items,section_id,numbered=False):
     )+'</ol>'
 
 
-def visual(v,section_id="",lazy=True):
+def marker(n, section_id, items, position="", baked=False):
+    title=escape(items[n-1][0], quote=True)
+    classes="case-hotspot"+(" case-hotspot--positioned" if position else "")+(" case-hotspot--baked" if baked else "")
+    fallback="" if baked else f'<span class="case-number case-marker-fallback" aria-hidden="true">{n}</span>'
+    style=f' style="{position}"' if position else ""
+    return f'''<span class="{classes}"{style}>{fallback}<button type="button" class="case-marker-button" data-case-marker="{n}" aria-label="Decision {n}: {title}" aria-expanded="false" aria-controls="{section_id}-popover" hidden><span aria-hidden="true">{n}</span></button></span>'''
+
+
+def visual(v,section_id="",lazy=True,items=()):
     if v.get("kind") == "brand":
         # Palette names and values are from the final Color by Merin Brand Guide.
         palette = [
@@ -197,17 +213,17 @@ def visual(v,section_id="",lazy=True):
             for name,value in palette
         )
         return f'''<figure class="case-brand-board">
-          <div class="case-brand-row"><span class="case-number" aria-hidden="true">1</span>{img(v["src"],v["w"],v["h"],v["alt"])}</div>
-          <div class="case-brand-row"><span class="case-number" aria-hidden="true">2</span><ul class="case-palette" aria-label="Brand color palette">{swatches}</ul></div>
+          <div class="case-brand-row">{marker(1,section_id,items)}{img(v["src"],v["w"],v["h"],v["alt"])}</div>
+          <div class="case-brand-row">{marker(2,section_id,items)}<ul class="case-palette" aria-label="Brand color palette">{swatches}</ul></div>
           <figcaption>Typography: Playfair Display, Jost and Libre Bodoni Italic.</figcaption>
         </figure>'''
-    # Markers are visual references, not interactive controls. Notes are always
-    # available in document order. Mobile-specific coordinates are supported.
+    # Native buttons cover printed markers at matching positions. With JS
+    # disabled, the original markers and expanded text notes remain readable.
     mobile={n:(x,y) for n,x,y in v.get("mobile_markers",[])}
     markers=""
     for n,x,y in v.get("markers",[]):
         mx,my=mobile.get(n,(x,y))
-        markers+=f'<span class="case-marker case-number" aria-hidden="true" data-annotation="{section_id}-{n}" style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%">{n}</span>'
+        markers+=marker(n,section_id,items,f'--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%',v.get("baked",False))
     caption=f'<figcaption>{escape(v["caption"])}</figcaption>' if v.get("caption") else ""
     return f'<figure class="case-visual"><div class="case-image">{picture(v["src"],v["w"],v["h"],v["alt"],v.get("mobile"),lazy)}{markers}</div>{caption}</figure>'
 
@@ -221,40 +237,51 @@ def comparison(c):
     return f'''<section class="band band--mist case-feature">
       <div class="wrap" data-comparison>
         <div class="case-comparison-heading"><p class="eyebrow">Before and after</p><h2>What changed.</h2></div>
-        <button class="case-switch" type="button" role="switch" aria-checked="true"
-          aria-label="Show redesigned website" aria-controls="comparison-before comparison-after" data-comparison-toggle hidden>
-          <span class="case-switch-before" aria-hidden="true">Before</span><span class="case-switch-track" aria-hidden="true"><span></span></span><span class="case-switch-after" aria-hidden="true">After</span>
-        </button>
-        <div class="case-comparison-images">{panels}</div>
+        <div class="case-comparison-images">{panels}
+          <button class="case-switch" type="button" role="switch" aria-checked="true"
+            aria-label="Show redesigned website" aria-controls="comparison-before comparison-after" data-comparison-toggle hidden>
+            <span class="case-switch-pill" aria-hidden="true"><span class="case-switch-before">Before</span><span class="case-switch-track"><span></span></span><span class="case-switch-after">After</span></span>
+          </button>
+        </div>
         {notes(c["notes"],"comparison")}
       </div>
     </section>'''
 
 
-def booking_workflow():
-    return '''<div class="case-workflow" aria-label="Booking process before and after">
+def booking_workflow(sid,items):
+    return f'''<div class="case-workflow" aria-label="Booking process before and after">
       <div><p class="case-workflow-label">Before</p><ol><li>Submit a contact form</li><li>Coordinate the appointment manually</li><li>Collect payment during or after the session</li></ol></div>
-      <div><p class="case-workflow-label"><span class="case-number" aria-hidden="true">4</span> Now</p><ol><li>Choose a service</li><li>Select a time and pay upfront</li><li>Arrive ready for the session</li></ol><p class="case-workflow-policy">Clear cancellation policy communicated ahead of time.</p></div>
+      <div><p class="case-workflow-label">{marker(4,sid,items)} Now</p><ol><li>Choose a service</li><li>Select a time and pay upfront</li><li>Arrive ready for the session</li></ol><p class="case-workflow-policy">Clear cancellation policy communicated ahead of time.</p></div>
     </div>'''
 
 
 def discovery_preview(p):
     d = p["seo_discovery"]
+    # The example is intentionally brand-neutral and illustrative, rather
+    # than a recreation of a live Google result or an unverified ranking.
+    preview_photo=img(CASES+"artislux-hero-photo.webp",800,534,"ArtisLux landscape lighting portfolio photograph.",True,"case-result-photo") if p["slug"]=="artislux" else ""
+    profile=""
+    if d.get("profile"):
+        profile=f'''<div class="case-discovery-card case-profile-preview">
+          <p class="case-preview-label">Local business profile</p>
+          <div class="case-profile-photos">
+            {img(p["quote_photo"],88,88,"Merin Minch.",True)}
+            <div class="case-profile-session">{img(CASES+"merin-experience.webp",1600,894,"Merin demonstrating color draping during a session.",True)}</div>
+          </div>
+          <p class="case-business-name">{escape(d["name"])}</p>
+          <p class="case-search-description">{escape(d["category"])}</p>
+          <p class="case-business-area">{escape(d["area"])}</p>
+          <p class="case-business-website"><span>Website</span> {escape(d["domain"])}</p>
+        </div>'''
     return f'''<figure class="case-discovery">
-      <figcaption>Illustrative search and business profile previews—not live results or rankings.</figcaption>
-      <div class="case-discovery-card">
+      <div class="case-discovery-card case-search-preview">
         <p class="case-preview-label">Search result</p>
-        <p class="case-search-domain">{escape(d["domain"])}</p>
-        <p class="case-search-title">{escape(p["seo_example"])}</p>
-        <p class="case-search-description">{escape(d["description"])}</p>
+        <p class="case-search-query"><span class="case-search-icon" aria-hidden="true"></span>{escape(d["query"])}</p>
+        <div class="case-search-identity"><div><p>{escape(d["name"])}</p><p class="case-search-domain">{escape(d["domain"])}</p></div></div>
+        <div class="case-result-body{ ' case-result-body--photo' if preview_photo else '' }"><div><p class="case-search-title">{escape(p["seo_example"])}</p><p class="case-search-description">{escape(d["description"])}</p></div>{preview_photo}</div>
       </div>
-      <div class="case-discovery-card">
-        <p class="case-preview-label">Business profile</p>
-        <p class="case-business-name">{escape(d["name"])}</p>
-        <p class="case-search-description">{escape(d["category"])}</p>
-        <p class="case-business-area">{escape(d["area"])}</p>
-        <p class="case-business-website">{escape(d["domain"])}</p>
-      </div>
+      {profile}
+      <figcaption>Illustrative presentation, not live search results or rankings.</figcaption>
     </figure>'''
 
 
@@ -268,14 +295,18 @@ def render(project, all_projects):
     chapters=""
     for ix,c in enumerate(p["chapters"],1):
         sid=f'{p["slug"]}-decision-{ix}'
-        visuals=''.join(visual(v,sid) for v in c["visuals"])
+        visuals=''.join(visual(v,sid,items=c["notes"]) for v in c["visuals"])
         if c.get("workflow"):
-            visuals += booking_workflow()
-        chapters+=f'''<section class="case-chapter" aria-labelledby="{sid}">
+            visuals += booking_workflow(sid,c["notes"])
+        chapters+=f'''<section class="case-chapter" aria-labelledby="{sid}" data-case-chapter>
           <div class="case-chapter-heading"><h3 id="{sid}">{e(c["title"])}</h3><p>{e(c["intro"])}</p></div>
           <div class="case-chapter-layout case-layout--{c["layout"]}">
             <div class="case-visuals">{visuals}</div>
-            {notes(c["notes"],sid,True)}
+            <details class="case-note-disclosure" data-case-notes open><summary>Read all design notes</summary>{notes(c["notes"],sid,True)}</details>
+            <aside class="case-note-popover" id="{sid}-popover" data-case-popover tabindex="-1" aria-labelledby="{sid}-popover-title" aria-describedby="{sid}-popover-copy" hidden>
+              <div class="case-note-popover-head"><p class="eyebrow" data-case-popover-title id="{sid}-popover-title"></p><button type="button" class="case-note-close" aria-label="Close design note" data-case-close>×</button></div>
+              <p id="{sid}-popover-copy" data-case-popover-copy></p>
+            </aside>
           </div>
         </section>'''
     seo_parts=""
@@ -304,7 +335,7 @@ def render(project, all_projects):
         <div><p class="eyebrow">The challenge</p><h2>{e(p["challenge_heading"])}</h2></div>
         <div class="case-challenge-copy">{challenge}</div>
       </div></section>
-      <section class="band case-thinking"><div class="wrap"><h2>The thinking behind the design.</h2>{chapters}</div></section>
+      <section class="band case-thinking"><div class="wrap"><h2>The thinking behind the design.</h2><p class="case-hotspot-hint" data-case-hint hidden>Explore the numbered markers to see the decisions behind the work.</p>{chapters}</div></section>
       <section class="band case-seo"><div class="wrap">
         <div><p class="eyebrow">SEO and discoverability</p><h2>Built to be found,<br>not just admired.</h2><p class="case-seo-intro">{e(p["seo_intro"])}</p>{seo_visual}</div>
         <ul class="case-seo-list">{seo_parts}</ul>
