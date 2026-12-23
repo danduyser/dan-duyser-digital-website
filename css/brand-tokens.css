@@ -26,10 +26,12 @@
   --font: "Schibsted Grotesk", system-ui, sans-serif;
   --weight-regular: 400;
   --weight-medium: 500;
+  --weight-subheading: 600;
+  --weight-heading: 650;
   --weight-bold: 800;
   --type-display: clamp(33px, 4.31vw, 62px);
-  --type-section: clamp(30px, 3.2vw, 46px);
-  --type-item: clamp(24px, 2.5vw, 34px);
+  --type-section: clamp(29px, 2.85vw, 41px);
+  --type-item: clamp(23px, 2.15vw, 31px);
   --type-lead: 21px;
   --type-body: 18px;
   --type-meta: 16px;

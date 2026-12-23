@@ -35,3 +35,18 @@ Do not merge to main until the refresh is approved for production.
   details and specific SEO implementation; confirm ArtisLux project context and
   launch status. No production release or SEO performance claims in this iteration.
 - Build context keeps all staging pages noindex and excludes production analytics.
+
+## Iteration 3 — review refinements
+- Single, keyboard-accessible before/after switch in the same location for
+  both states; both images are readable without JavaScript, after shown by default.
+- Merin's existing social brand inspired the domain and visual identity; no
+  attribution of the name to Dan. Palette uses the six colors and names from
+  the November 2026 Color by Merin brand guide; cropped wordmark evolution
+  from the supplied showcase and real responsive services screenshots retained.
+- Booking case study now includes the previous manual scheduling/payment
+  process, upfront online booking/payment, and cancellation policy.
+- Discovery previews are illustrative (not live SERP or Business Profile
+  screenshots); Google Business Profile and Search Console setup are credited
+  based on Dan's confirmation, with no rankings/results claimed.
+- Shared section/subheading typography is lighter and smaller, case challenge
+  and decision chapter hierarchy is differentiated; retain strong display type.

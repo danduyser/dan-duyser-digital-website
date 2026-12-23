@@ -17,22 +17,22 @@ PROJECTS = [
         "headline": ("A clearer brand.", "A better path to booking."),
         "summary": "A brand and website redesign that brings Merin’s expertise to life, establishes a distinctive identity, and makes it easier for clients to discover, understand, and book her services.",
         "business": "Personal color analysis in Milwaukee and Chicago, plus virtual sessions.",
-        "scope": ["Brand identity", "Website strategy", "Messaging and content", "Design and build", "SEO foundations"],
+        "scope": ["Brand identity", "Website strategy", "Messaging and content", "Design and build", "Booking and payment", "SEO foundations"],
         "url": "https://www.colorbymerin.com/",
         "url_label": "Visit colorbymerin.com",
         "thumbnail": WORK + "merin-desktop.webp",
         "thumbnail_alt": "Color by Merin website homepage",
         "social": (CASES+"merin-after.webp", 1464, 712),
-        "challenge_heading": "Help people understand a personal service before they try it.",
+        "challenge_heading": "Make a personal service easier to understand and book.",
         "challenge": [
             "Color analysis is hands-on and personal. Someone new to it needs to understand the experience, which format fits their needs, and what they will walk away with before they feel ready to book.",
-            "Merin was already doing business as Color by Merin, but her site used her personal name and merinminch.com. The new identity and domain needed to align with the business her clients knew, communicate her expertise, and make her services easier to discover.",
+            "Merin already used Color by Merin on social media, while her website used her personal name and merinminch.com. I recommended building on the name her audience already knew, securing colorbymerin.com, and establishing a consistent brand around it.",
         ],
         "comparison": {
             "before": (CASES+"merin-before.webp", CASES+"merin-before-mobile.webp",1464,712,"Previous Merin Minch homepage, with colorful fabric swatches and a general service heading."),
             "after": (CASES+"merin-after.webp", CASES+"merin-after-mobile.webp",1464,712,"Color by Merin homepage with a client-focused headline, real color draping photography and clear booking and services links."),
             "notes": [
-                ("Positioning", "From naming the service to leading with what it can do for the client."),
+                ("Positioning", "Lead with the value of color analysis for the client, rather than simply describing the service."),
                 ("Presentation", "A clearer business identity and photography that shows Merin at work."),
                 ("Usability", "Book a session or explore the services before committing."),
             ],
@@ -42,15 +42,12 @@ PROJECTS = [
                 "title": "Establishing a brand that reflects her expertise.",
                 "intro": "The identity needed to feel like Merin while making her knowledge visible.",
                 "layout": "duo",
-                # New visuals supplied in the approved PDF contain printed markers.
-                # When clean original assets arrive, replace them and add marker
-                # coordinates via the same notes/visual data format below.
                 "visuals": [
-                    {"src": CASES+"merin-brand-showcase.webp", "w":1000,"h":630,"alt":"Merin Minch to Color by Merin name and wordmark evolution, a muted neutral palette, and serif and sans-serif typography.", "baked":True},
+                    {"kind":"brand", "src":CASES+"merin-brand-evolution.webp", "w":792,"h":122, "alt":"The previous Merin Minch logo alongside the Color by Merin wordmark."},
                     {"src": CASES+"merin-story.webp", "mobile":CASES+"merin-story-mobile.webp", "w":1350,"h":632,"alt":"Merin’s About page introducing her approach to personal color analysis alongside her portrait.", "baked":True},
                 ],
                 "notes": [
-                    ("A name that says what she does", "The new wordmark and domain align with the business name clients already knew, making her specialty clear."),
+                    ("Build on the name she already used", "Make Color by Merin the primary brand, with a consistent visual identity and matching domain that connect her website to the presence she had established on social media."),
                     ("A quiet frame for color", "A neutral palette and restrained typography allow the client's colors and Merin's photography to stand out."),
                     ("A point of view", "The story leads with the belief that color analysis reveals what is already there rather than changing who you are."),
                     ("Expertise in her own words", "Her background and attention to detail give prospective clients a reason to trust her process."),
@@ -71,26 +68,35 @@ PROJECTS = [
                 ],
             },
             {
-                "title": "Making it easier to choose and book.",
-                "intro": "Once someone is interested, the website helps them choose a format, book or inquire, and know what to expect next.",
+                "title": "A simpler way to book and get paid.",
+                "intro": "Booking used to begin with a contact form, leaving Merin to follow up, coordinate a time, and typically collect payment during or after the session. The new experience helps clients choose, schedule and pay upfront—reducing day-of logistics and protecting Merin’s time with a clear cancellation policy.",
                 "layout": "side",
                 "visuals": [
                     {"src":CASES+"merin-services.webp","mobile":CASES+"merin-services-mobile.webp","w":1232,"h":560,"alt":"Color by Merin service cards with visible pricing, inclusions and service details.","markers":[(1,68,19),(2,9,46),(3,14,88)],"mobile_markers":[(1,66,23),(2,12,52),(3,19,88)]}
                 ],
+                "workflow": True,
                 "notes": [
                     ("Formats match real situations", "Virtual, in-person, two-person and group options help visitors identify the right fit."),
                     ("Price is visible", "Visitors can make an informed decision before reaching out."),
-                    ("Easy to compare, then act", "Consistent service details lead to online booking or a tailored inquiry. Virtual clients also have dedicated photo guidance and intake instructions."),
+                    ("Easy to compare, then act", "Consistent service details lead to online booking and upfront payment, or a tailored inquiry where needed."),
+                    ("Protect time and reduce admin", "Upfront payment and a clear cancellation policy reduce the need to chase payments, manage day-of logistics and absorb the risk of late cancellations."),
                 ],
             },
         ],
         "seo_intro":"Search strategy informed the site's structure, messaging and content from the start—not as an afterthought at launch.",
-        "seo_visual":{"src":CASES+"merin-faq.webp","w":1150,"h":554,"alt":"Color by Merin FAQ page, headed Your color analysis questions, answered."},
+        "seo_discovery": {
+            "domain":"colorbymerin.com",
+            "name":"Color by Merin",
+            "description":"Personal color analysis in Milwaukee and Chicago, with virtual sessions available. Explore the services and find the experience that fits you.",
+            "category":"Personal color analysis",
+            "area":"Milwaukee + Chicago · Virtual sessions available",
+        },
         "seo": [
             ("Structure", "Dedicated services, pricing and FAQ content make it easier for people to find the information they need."),
             ("Messaging", "Service-focused page titles connect color analysis with local markets such as Milwaukee and Chicago."),
             ("Content", "Questions about color seasons, undertones, virtual sessions and gifting help prospective clients understand the service."),
             ("Technical foundations", "The domain migration plan included mapping legacy URLs, validating the sitemap and canonical URLs, and checking for outdated branding in search and social previews. These launch checks protect discoverability during a transition."),
+            ("Local discovery", "Set up a Google Business Profile to help customers find the business locally, and Google Search Console to monitor indexing and search visibility."),
         ],
         "seo_example": "Color Analysis in Milwaukee & Chicago | Color by Merin",
         "quote": "Thank you, Dan, for making my brand-new website not only easier for my clients to navigate, but also more client-focused, aesthetically pleasing, and functional!",
@@ -179,6 +185,22 @@ def notes(items,section_id,numbered=False):
 
 
 def visual(v,section_id="",lazy=True):
+    if v.get("kind") == "brand":
+        # Palette names and values are from the final Color by Merin Brand Guide.
+        palette = [
+            ("Porcelain", "#F6F3EE"), ("Soft Linen", "#DFD8CC"),
+            ("Balanced Stone", "#B8B1AA"), ("Cool Mist", "#DDE0E1"),
+            ("Deep Mushroom", "#5B534E"), ("Ink", "#181716"),
+        ]
+        swatches = ''.join(
+            f'<li><span style="--swatch:{value}" aria-hidden="true"></span>{escape(name)}</li>'
+            for name,value in palette
+        )
+        return f'''<figure class="case-brand-board">
+          <div class="case-brand-row"><span class="case-number" aria-hidden="true">1</span>{img(v["src"],v["w"],v["h"],v["alt"])}</div>
+          <div class="case-brand-row"><span class="case-number" aria-hidden="true">2</span><ul class="case-palette" aria-label="Brand color palette">{swatches}</ul></div>
+          <figcaption>Typography: Playfair Display, Jost and Libre Bodoni Italic.</figcaption>
+        </figure>'''
     # Markers are visual references, not interactive controls. Notes are always
     # available in document order. Mobile-specific coordinates are supported.
     mobile={n:(x,y) for n,x,y in v.get("mobile_markers",[])}
@@ -194,19 +216,46 @@ def comparison(c):
     panels=""
     for state in ("before","after"):
         src,mobile,w,h,alt=c[state]
-        panels+=f'<figure id="comparison-{state}" class="case-comparison-panel" data-comparison-panel="{state}">{picture(src,w,h,alt,mobile,lazy=(state=="before"))}<figcaption class="case-comparison-caption">{state.capitalize()} — {escape(alt)}</figcaption></figure>'
+        caption="Previous website" if state=="before" else "Redesigned website"
+        panels+=f'<figure id="comparison-{state}" class="case-comparison-panel" data-comparison-panel="{state}">{picture(src,w,h,alt,mobile,lazy=(state=="before"))}<figcaption class="case-comparison-caption">{caption}</figcaption></figure>'
     return f'''<section class="band band--mist case-feature">
       <div class="wrap" data-comparison>
-        <div class="case-comparison-heading"><div><p class="eyebrow">Before and after</p><h2>What changed.</h2></div>
-          <div class="case-switch" role="group" aria-label="Compare the website before and after" hidden>
-            <button type="button" data-comparison-show="before" aria-controls="comparison-before" aria-pressed="false">Before</button>
-            <button type="button" data-comparison-show="after" aria-controls="comparison-after" aria-pressed="true">After</button>
-          </div>
-        </div>
+        <div class="case-comparison-heading"><p class="eyebrow">Before and after</p><h2>What changed.</h2></div>
+        <button class="case-switch" type="button" role="switch" aria-checked="true"
+          aria-label="Show redesigned website" aria-controls="comparison-before comparison-after" data-comparison-toggle hidden>
+          <span class="case-switch-before" aria-hidden="true">Before</span><span class="case-switch-track" aria-hidden="true"><span></span></span><span class="case-switch-after" aria-hidden="true">After</span>
+        </button>
         <div class="case-comparison-images">{panels}</div>
         {notes(c["notes"],"comparison")}
       </div>
     </section>'''
+
+
+def booking_workflow():
+    return '''<div class="case-workflow" aria-label="Booking process before and after">
+      <div><p class="case-workflow-label">Before</p><ol><li>Submit a contact form</li><li>Coordinate the appointment manually</li><li>Collect payment during or after the session</li></ol></div>
+      <div><p class="case-workflow-label"><span class="case-number" aria-hidden="true">4</span> Now</p><ol><li>Choose a service</li><li>Select a time and pay upfront</li><li>Arrive ready for the session</li></ol><p class="case-workflow-policy">Clear cancellation policy communicated ahead of time.</p></div>
+    </div>'''
+
+
+def discovery_preview(p):
+    d = p["seo_discovery"]
+    return f'''<figure class="case-discovery">
+      <figcaption>Illustrative search and business profile previews—not live results or rankings.</figcaption>
+      <div class="case-discovery-card">
+        <p class="case-preview-label">Search result</p>
+        <p class="case-search-domain">{escape(d["domain"])}</p>
+        <p class="case-search-title">{escape(p["seo_example"])}</p>
+        <p class="case-search-description">{escape(d["description"])}</p>
+      </div>
+      <div class="case-discovery-card">
+        <p class="case-preview-label">Business profile</p>
+        <p class="case-business-name">{escape(d["name"])}</p>
+        <p class="case-search-description">{escape(d["category"])}</p>
+        <p class="case-business-area">{escape(d["area"])}</p>
+        <p class="case-business-website">{escape(d["domain"])}</p>
+      </div>
+    </figure>'''
 
 
 def render(project, all_projects):
@@ -220,6 +269,8 @@ def render(project, all_projects):
     for ix,c in enumerate(p["chapters"],1):
         sid=f'{p["slug"]}-decision-{ix}'
         visuals=''.join(visual(v,sid) for v in c["visuals"])
+        if c.get("workflow"):
+            visuals += booking_workflow()
         chapters+=f'''<section class="case-chapter" aria-labelledby="{sid}">
           <div class="case-chapter-heading"><h3 id="{sid}">{e(c["title"])}</h3><p>{e(c["intro"])}</p></div>
           <div class="case-chapter-layout case-layout--{c["layout"]}">
@@ -229,9 +280,9 @@ def render(project, all_projects):
         </section>'''
     seo_parts=""
     for i,(title,body) in enumerate(p["seo"]):
-        example=f'<p class="case-seo-example">{e(p["seo_example"])}</p>' if i==1 else ""
+        example=f'<p class="case-seo-example">{e(p["seo_example"])}</p>' if i==1 and not p.get("seo_discovery") else ""
         seo_parts+=f'<li><h3>{e(title)}</h3><p>{e(body)}</p>{example}</li>'
-    seo_visual=visual(p["seo_visual"]) if p.get("seo_visual") else ""
+    seo_visual=discovery_preview(p) if p.get("seo_discovery") else (visual(p["seo_visual"]) if p.get("seo_visual") else "")
     testimonial=""
     if p.get("quote"):
         testimonial=f'''<section class="testimonial case-testimonial">
