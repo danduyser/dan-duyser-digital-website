@@ -42,6 +42,7 @@ NON_PRODUCTION = os.environ.get("CONTEXT") in {"branch-deploy", "deploy-preview"
 # used to point at the repo root. See netlify.toml (publish = "public").
 
 NAV = [
+    ("#work", "Work"),
     ("#services", "Services"),
     ("#about", "About"),
 ]
@@ -210,15 +211,12 @@ def head(page):
   <meta name="twitter:image" content="{SITE_URL}/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="Dan Duyser Digital &mdash; You&rsquo;ve proven the work. Now your website should reflect it.">
 
-  <meta name="theme-color" content="#F6F4EC">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/ddd-favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#285441">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" href="/assets/fonts/2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">{schema}
 </head>
 <body>
@@ -239,31 +237,25 @@ def anchor_href(href, page):
 
 
 def header(page):
-    # Desktop keeps the full inline nav (Services, About, CTA). Mobile drops
-    # the links and the menu-toggle/drawer entirely — there's nothing on
-    # /privacy/ or /404.html that needs them, and on the homepage itself
-    # the sections are one scroll away. Mobile keeps just the logo and a
-    # compact CTA, so .site-nav-links is hidden below 820px in CSS while
-    # .nav-cta stays visible at both sizes (larger on desktop).
     links = "".join(
-        f'          <li><a href="{anchor_href(href, page)}">{label}</a></li>\n'
+        f'<a href="{anchor_href(href, page)}">{label}</a>\n'
         for href, label in NAV
     )
-    contact_href = "#contact" if page["path"] == "/" else "/#contact"
+    contact_href = anchor_href("#contact", page)
     return f"""<header class="site-head">
-  <div class="head-inner">
-    <a class="brand" href="/">
-      {MARK_COLOUR}
-      <span class="brand-name"><span class="brand-name-nowrap">Dan Duyser</span> Digital</span>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Dan Duyser Digital home">
+      <picture>
+        <source media="(max-width: 820px)" srcset="/assets/brand/horizontal-color.svg">
+        <img src="/assets/brand/horizontal-descriptor-color.svg" alt="Dan Duyser Digital — Website strategy &amp; web design">
+      </picture>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul class="site-nav-links">
-{links}      </ul>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {links}<a class="btn" href="{contact_href}">Let’s talk</a>
     </nav>
-    <a class="btn btn--primary nav-cta" href="{contact_href}">
-      <span class="nav-cta-short">Let&rsquo;s talk</span>
-      <span class="nav-cta-full">Let&rsquo;s talk about your website</span>
-    </a>
   </div>
 </header>
 <main id="main">
@@ -271,31 +263,32 @@ def header(page):
 
 
 def footer(page):
-    contact_href = "#contact" if page["path"] == "/" else "/#contact"
+    links = "".join(
+        f'<a href="{anchor_href(href, page)}">{label}</a>\n'
+        for href, label in [*NAV, ("#contact", "Contact")]
+    )
     return f"""</main>
 <footer class="site-foot">
-  <div class="foot-inner">
-    <div class="foot-top">
+  <div class="wrap">
+    <div class="foot-grid">
       <div class="foot-brand">
-        {MARK_REVERSED}
-        <div class="foot-brand-text">
-          <p class="foot-name">Dan Duyser Digital</p>
-          <p class="foot-desc">Website Strategy &amp; Web Design</p>
-        </div>
+        <a href="/" aria-label="Dan Duyser Digital home">
+          <picture>
+            <source media="(max-width: 820px)" srcset="/assets/brand/horizontal-color-on-dark.svg">
+            <img src="/assets/brand/horizontal-descriptor-color-on-dark.svg" alt="Dan Duyser Digital — Website strategy &amp; web design">
+          </picture>
+        </a>
+        <p>Based in the Greater Milwaukee area</p>
       </div>
-      <nav class="foot-nav" aria-label="Footer">
-        <ul>
-          <li><a href="{contact_href}">Contact</a></li>
-          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-          <li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
-          <li><a href="{LINKEDIN}">Dan on LinkedIn</a></li>
-        </ul>
-      </nav>
+      <nav class="foot-nav" aria-label="Footer">{links}</nav>
+      <div class="foot-contact">
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+        <a href="{LINKEDIN}">LinkedIn</a>
+        <p class="sms-label">Also by Dan</p>
+        <a class="sms-link" href="https://simplemanstudios.com"><img src="/assets/brand/simple-man-studios.svg" width="24" height="24" alt="">Simple Man Studios</a>
+      </div>
     </div>
-    <div class="foot-bottom">
-      <p>Website strategy and web design &mdash; {SERVICE_AREA}.</p>
-      <p><a href="/privacy/">Privacy</a> &middot; &copy; <span>2026</span> Dan Duyser Digital</p>
-    </div>
+    <div class="foot-bottom"><p>© 2026 Dan Duyser Digital · <a href="/privacy/">Privacy</a></p></div>
   </div>
 </footer>
 <script src="/js/site.js" defer></script>
@@ -327,7 +320,7 @@ SCHEMA_HOME = f"""{{
       "telephone": "{PHONE_SCHEMA}",
       "logo": {{
         "@type": "ImageObject",
-        "url": "{SITE_URL}/assets/ddd-avatar-1024.png",
+        "url": "{SITE_URL}/icon-512.png",
         "width": 1024,
         "height": 1024
       }},
@@ -636,161 +629,10 @@ def phases_html():
 
 DEFINITION = """Your digital presence is how people experience your business online &mdash; your website, messaging, search visibility, credibility signals, and the path that helps someone take the next step. My work is making all of that agree with each other."""
 
-HOME_BODY = f"""
-<section class="hero-full">
-  <div class="wrap">
-    <div class="hero-full-text">
-      <p class="eyebrow">Website Strategy &amp; Web Design</p>
-      <h1>You&rsquo;ve proven the work.<br><em class="accent">Now your website should reflect it.</em></h1>
-      <p class="lede">Digital strategy, messaging, UX, and web design for established businesses and organizations whose online presence no longer reflects the quality of their work.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="#contact">Let&rsquo;s talk about your website</a>
-        <a class="textlink textlink--arrow" href="#process">See how I work <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="hero-full-img" aria-hidden="true"></div>
-</section>
+# The approved responsive homepage is a source template, not exported mockup code.
+with open(os.path.join(HERE, "templates", "home.html"), encoding="utf-8") as f:
+    HOME_BODY = f.read()
 
-<section class="band">
-  <div class="wrap">
-    <div class="feature">
-      <div class="feature-media">
-        <img src="/assets/notebook-wireframes.webp" width="1536" height="1024" loading="lazy" decoding="async"
-             alt="An open notebook filled with hand-drawn page wireframes and connecting arrows.">
-      </div>
-      <div>
-        <p class="eyebrow">Before anything gets designed</p>
-        <h2>A website can look fine and still hold the business back.</h2>
-        <div class="prose">
-          <p>Sometimes the message is unclear. Sometimes the right people can&rsquo;t find it. Sometimes the experience makes it harder to take the next step.</p>
-          <p>Before changing the design, I help identify what is actually getting in the way&mdash;and what is worth fixing first.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="services">
-  <div class="wrap">
-    <p class="eyebrow">Services</p>
-    <h2>How I can help.</h2>
-{offers_html()}    <div class="services-cta">
-      <div>
-        <h3>Not sure which kind of help fits?</h3>
-        <p>You don&rsquo;t need to choose a service first. Tell me what feels off, and I&rsquo;ll help identify the right next step.</p>
-      </div>
-      <a class="btn btn--primary" href="#contact">Let&rsquo;s talk about your website</a>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="process">
-  <div class="wrap">
-    <p class="eyebrow">The approach</p>
-    <h2>Clarity first, so the right thing gets built.</h2>
-    <p class="lede mt-md">The process surfaces what matters, resolves the important decisions early, and keeps time and money focused on the right solution.</p>
-    <div class="process-row">
-      <div class="process-step">
-        <img class="process-icon" src="/assets/icon-discover.webp" width="440" height="431" loading="lazy" decoding="async" alt="">
-        <p class="process-num">01</p>
-        <h3>Discover</h3>
-        <p>Understand the business, audience, goals, and current gaps.</p>
-      </div>
-      <div class="process-step">
-        <img class="process-icon" src="/assets/icon-define.webp" width="419" height="440" loading="lazy" decoding="async" alt="">
-        <p class="process-num">02</p>
-        <h3>Define</h3>
-        <p>Clarify the message, priorities, structure, and direction.</p>
-      </div>
-      <div class="process-step">
-        <img class="process-icon" src="/assets/icon-deliver.webp" width="433" height="440" loading="lazy" decoding="async" alt="">
-        <p class="process-num">03</p>
-        <h3>Deliver</h3>
-        <p>Build or improve the right solution and help bring it live.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-photo">
-        <img src="/assets/dan.webp" width="512" height="512" loading="lazy" decoding="async"
-             alt="Dan Duyser, smiling, in front of a concrete wall.">
-      </div>
-      <div>
-        <p class="eyebrow">Experience behind the work</p>
-        <h2>15+ years of digital experience, brought directly to your business.</h2>
-        <div class="prose">
-          <p>Dan Duyser Digital is an independent website strategy and design practice based in the Milwaukee area. I help established small businesses, nonprofits, and independent service providers improve websites that no longer reflect the quality of their work.</p>
-          <p>My 15+ years across e-commerce, messaging, UX, product, and digital delivery have taught me how to ask the right questions, simplify complexity, connect business goals with what customers actually need, and identify what is worth building now&mdash;and what can wait.</p>
-          <p>You work with me throughout the project: no account-management layers, no handoff to a junior team, and no pressure to buy more than you need.</p>
-        </div>
-        <ul class="proof-list mt-md">
-          <li>15+ years across digital strategy and delivery</li>
-          <li>Experience supporting a $24M+ global commerce ecosystem</li>
-          <li>Direct collaboration from discovery through launch</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band band--deep" id="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <p class="eyebrow">Let&rsquo;s talk</p>
-        <h2>Not sure what you need? Start with what feels off.</h2>
-        <p class="lede">You don&rsquo;t need a brief or a solution. Tell me what isn&rsquo;t working, what feels outdated, or what you wish your website did better. I&rsquo;ll review it personally and let you know whether I&rsquo;m the right fit.</p>
-        <div class="contact-direct">
-          <p class="contact-direct-label">Prefer to reach out directly?</p>
-          <p>
-            <a href="mailto:{EMAIL}">{EMAIL}</a><br>
-            <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><br>
-            <span>Meetings by appointment.</span>
-          </p>
-        </div>
-      </div>
-      <form class="form" name="home-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
-        <input type="hidden" name="form-name" value="home-contact">
-        <div class="field">
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-          <p class="error" role="alert"></p>
-        </div>
-
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-          <p class="error" role="alert"></p>
-        </div>
-
-        <div class="field">
-          <label for="business">Business name or website</label>
-          <input type="text" id="business" name="business">
-        </div>
-
-        <div class="field">
-          <label for="message">What feels off&mdash;or what are you hoping to improve?</label>
-          <textarea id="message" name="message" placeholder="People can&rsquo;t find us, the site feels dated, inquiries are low, or I&rsquo;m simply not sure where to start."></textarea>
-        </div>
-
-        <div class="hp" aria-hidden="true">
-          <label for="bot-field-home">Leave this field empty</label>
-          <input type="text" id="bot-field-home" name="bot-field" tabindex="-1" autocomplete="off">
-        </div>
-
-        <button class="btn btn--onDeep" type="submit">Send it my way</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">I read every message myself and usually reply within two business days. No obligation either way&mdash;if I&rsquo;m not the right fit, I&rsquo;ll say so and, where I can, suggest a better next step.</p>
-      </form>
-    </div>
-  </div>
-</section>
-"""
 
 SERVICES_BODY = f"""
 <section class="band hero">
@@ -948,7 +790,7 @@ PRIVACY_BODY = f"""
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>Privacy</h1>
-    <p style="color:var(--ddd-charcoal-soft); font-size:.875rem; margin-top:14px;">Last updated: August 4, 2026</p>
+    <p style="color:var(--ink-2); font-size:.875rem; margin-top:14px;">Last updated: August 4, 2026</p>
   </div>
 </section>
 
@@ -1043,6 +885,40 @@ PAGES = [
         "body": NOTFOUND_BODY,
     },
 ]
+
+
+# First-iteration drafts. Replace with the approved case-study renderer in the next PR.
+PROJECT_DRAFTS = [
+    ("color-by-merin", "Color by Merin", "A clearer brand. A better path to booking.",
+     "A brand and website redesign that brings Merin’s expertise to life, establishes a distinctive identity, and makes it easier for clients to discover, understand, and book her services.",
+     "merin-desktop.webp", "Color by Merin homepage"),
+    ("artislux", "ArtisLux", "Bringing the artistry of lighting design online.",
+     "A photography-led website that reflects the craftsmanship behind ArtisLux’s work, showcases its portfolio, supports discovery through search, and creates a clear path to consultation.",
+     "artislux-desktop.webp", "ArtisLux homepage"),
+]
+
+for slug, client, heading, summary, photo, alt in PROJECT_DRAFTS:
+    PAGES.append({
+        "file": f"work/{slug}/index.html",
+        "path": f"/work/{slug}/",
+        "title": f"{client} — Dan Duyser Digital",
+        "description": summary,
+        "noindex": True,
+        "body": f"""<section class="band">
+  <div class="wrap">
+    <div class="draft-project">
+      <a class="text-link" href="/#work">← Selected work</a>
+      <h1>{client}</h1>
+      <p class="lede">{heading}</p>
+      <p>{summary}</p>
+      <img src="/assets/work/{photo}" width="1264" height="790" alt="{alt}">
+      <p class="draft-note">Full case study in progress.</p>
+      <a class="btn" href="/#contact">Let’s talk about your website</a>
+    </div>
+  </div>
+</section>""",
+    })
+
 
 
 def strip_entities(text):
@@ -1148,17 +1024,10 @@ def build():
         f.write(LLMS_TXT)
     print("wrote llms.txt")
 
-    with open(os.path.join(PUBLIC_DIR, "site.webmanifest"), "w", encoding="utf-8") as f:
-        f.write(
-            '{\n  "name": "Dan Duyser Digital",\n  "short_name": "DDD",\n'
-            '  "start_url": "/",\n'
-            '  "icons": [\n'
-            '    { "src": "/assets/ddd-app-icon-192.png", "sizes": "192x192", "type": "image/png" },\n'
-            '    { "src": "/assets/ddd-app-icon-512.png", "sizes": "512x512", "type": "image/png" }\n'
-            "  ],\n"
-            '  "display": "standalone",\n  "background_color": "#F6F4EC",\n  "theme_color": "#F6F4EC"\n}\n'
-        )
-    print("wrote site.webmanifest")
+    # Final identity kit manifest and browser/mobile icons live at the public root.
+    for name in ("site.webmanifest", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
+        shutil.copyfile(os.path.join(HERE, name), os.path.join(PUBLIC_DIR, name))
+        print("copied", name)
 
     # Static assets are source-controlled, not generated -- copy them into
     # public/ as-is so public/ is a complete, self-contained deploy folder.
@@ -1167,16 +1036,6 @@ def build():
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(PUBLIC_DIR, folder))
             print("copied", folder + "/")
-
-    # favicon.ico must resolve at the deployed ROOT (https://.../favicon.ico),
-    # not just under /assets/. The canonical file lives at the repo root
-    # (built by generate_icons.py, see IMAGES.md) and gets copied in here.
-    root_favicon = os.path.join(HERE, "favicon.ico")
-    if os.path.isfile(root_favicon):
-        shutil.copyfile(root_favicon, os.path.join(PUBLIC_DIR, "favicon.ico"))
-        print("copied favicon.ico")
-    else:
-        print("WARNING: no favicon.ico at repo root -- run generate_icons.py first")
 
     print(f"\nbuild complete: {PUBLIC_DIR}")
     print("HANDOFF.md, IMAGES.md, README.md, and build.py stay at the repo root,")
