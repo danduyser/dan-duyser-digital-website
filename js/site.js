@@ -4,42 +4,36 @@
 (function () {
   "use strict";
 
-  /* There's no mobile menu anymore — the header shows just the logo and a
-     compact "Let's talk" CTA below the desktop breakpoint (CSS hides the
-     nav links, no drawer/toggle to wire up), so there's nothing to do here. */
-
-  /* ---------- approach page: highlight the cube face for the phase in view ---------- */
-  var cube = document.querySelector(".cube");
-  var phases = document.querySelectorAll("[data-phase]");
-
-  if (cube && phases.length && "IntersectionObserver" in window) {
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) {
-      var setFace = function (name) {
-        cube.classList.remove("is-discover", "is-define", "is-deliver");
-        if (name) { cube.classList.add("is-" + name); }
-      };
-
-      var observer = new IntersectionObserver(function (entries) {
-        // Pick the entry nearest the top of the viewport that is intersecting.
-        var best = null;
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) { return; }
-          if (!best || entry.boundingClientRect.top < best.boundingClientRect.top) {
-            best = entry;
-          }
-        });
-        if (best) { setFace(best.target.getAttribute("data-phase")); }
-      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-
-      Array.prototype.forEach.call(phases, function (el) { observer.observe(el); });
+  /* Responsive menu: an ordinary visible nav when JS is unavailable. */
+  var menu = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (menu && nav) {
+    var mobile = window.matchMedia("(max-width: 820px)");
+    function setOpen(open) {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      nav.hidden = mobile.matches && !open;
     }
+    function syncMenu() { menu.hidden = !mobile.matches; setOpen(false); }
+    menu.addEventListener("click", function () { setOpen(menu.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a") && mobile.matches) setOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        setOpen(false); menu.focus();
+      }
+    });
+    if (mobile.addEventListener) mobile.addEventListener("change", syncMenu);
+    else mobile.addListener(syncMenu);
+    syncMenu();
   }
 
   /* ---------- contact form ---------- */
   var form = document.querySelector("[data-validate]");
   if (!form) { return; }
 
+  form.noValidate = true;
   var status = form.querySelector(".form-status");
 
   var showError = function (input, message) {

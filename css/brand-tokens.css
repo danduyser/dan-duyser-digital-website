@@ -1,30 +1,39 @@
+/* DDD final identity kit, December 2026. */
 :root {
-  /* Colour */
-  --ddd-paper:            #F6F4EC;
-  --ddd-surface-2:        #FBFAF6;
-  --ddd-surface-3:        #FFFFFF;
-  --ddd-charcoal:         #2A2E29;
-  --ddd-charcoal-muted:   #5B6B60;
-  --ddd-charcoal-soft:    #726B5C;
-  --ddd-green:            #3E6350;
-  --ddd-green-deep:       #22322A;
-  --ddd-green-soft:       #6E9C7C;
-  --ddd-gold:             #B49650;  /* Define facet + non-text only */
-  --ddd-gold-ink:         #7A5F26;  /* gold as text on light surfaces */
-  --ddd-border:           rgba(42, 46, 41, 0.12);
-
-  /* Type */
-  --ddd-font-display:     'Newsreader', Georgia, serif;
-  --ddd-font-ui:          'Inter', 'Helvetica Neue', sans-serif;
-  --ddd-font-mono:        'IBM Plex Mono', ui-monospace, monospace;
-  --ddd-logotype-weight:  500;
-  --ddd-logotype-track:   0.2em;
-  --ddd-descriptor-track: 0.24em;
-
-  /* Logo geometry */
-  --ddd-mark-ratio:       188 / 214;
-  --ddd-mark-stroke:      14;   /* artboard units */
-  --ddd-clear-space:      0.15; /* × mark width, all sides */
-  --ddd-mark-min:         20px;
-  --ddd-favicon-min:      16px;
+  --pine: #285441;
+  --forest: #17362A;
+  --sage: #779B88;
+  --ink: #14141A;
+  --ink-2: #4A4B52;
+  --white: #FFFFFF;
+  --mist: #F2F5F3;
+  --sage-surface: #E4ECE7;
+  --line: #D9E0DC;
+  --control-border: #77817C;
+  --dark-muted: #C9CDD0;
+  --dark-line: #3A3A42;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 128px;
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --gutter: clamp(24px, 5.56vw, 80px);
+  --content: 1440px;
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 800;
+  --type-display: clamp(33px, 4.31vw, 62px);
+  --type-section: clamp(30px, 3.2vw, 46px);
+  --type-item: clamp(24px, 2.5vw, 34px);
+  --type-lead: 21px;
+  --type-body: 18px;
+  --type-meta: 16px;
+  --leading-body: 1.5;
+  --leading-display: 1.04;
+  --leading-heading: 1.1;
 }
