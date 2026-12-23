@@ -18,7 +18,7 @@ PROJECTS = [
         "summary": "A brand and website redesign that brings Merin’s expertise to life, establishes a distinctive identity, and makes it easier for clients to discover, understand, and book her services.",
         "business": "Personal color analysis in Milwaukee and Chicago, plus virtual sessions.",
         "scope": ["Brand identity", "Website strategy", "Messaging and content", "Design and build", "SEO foundations"],
-        "url": "https://colorbymerin.com/",
+        "url": "https://www.colorbymerin.com/",
         "url_label": "Visit colorbymerin.com",
         "thumbnail": WORK + "merin-desktop.webp",
         "thumbnail_alt": "Color by Merin website homepage",
@@ -26,7 +26,7 @@ PROJECTS = [
         "challenge_heading": "Help people understand a personal service before they try it.",
         "challenge": [
             "Color analysis is hands-on and personal. Someone new to it needs to understand the experience, which format fits their needs, and what they will walk away with before they feel ready to book.",
-            "The website also needed an identity that felt like Merin, communicated her expertise, and made her services easier to discover locally and online.",
+            "Merin was already doing business as Color by Merin, but her site used her personal name and merinminch.com. The new identity and domain needed to align with the business her clients knew, communicate her expertise, and make her services easier to discover.",
         ],
         "comparison": {
             "before": (CASES+"merin-before.webp", CASES+"merin-before-mobile.webp",1464,712,"Previous Merin Minch homepage, with colorful fabric swatches and a general service heading."),
@@ -50,7 +50,7 @@ PROJECTS = [
                     {"src": CASES+"merin-story.webp", "mobile":CASES+"merin-story-mobile.webp", "w":1350,"h":632,"alt":"Merin’s About page introducing her approach to personal color analysis alongside her portrait.", "baked":True},
                 ],
                 "notes": [
-                    ("A name that says what she does", "Color by Merin keeps her at the center while making her specialty clear."),
+                    ("A name that says what she does", "The new wordmark and domain align with the business name clients already knew, making her specialty clear."),
                     ("A quiet frame for color", "A neutral palette and restrained typography allow the client's colors and Merin's photography to stand out."),
                     ("A point of view", "The story leads with the belief that color analysis reveals what is already there rather than changing who you are."),
                     ("Expertise in her own words", "Her background and attention to detail give prospective clients a reason to trust her process."),
@@ -72,7 +72,7 @@ PROJECTS = [
             },
             {
                 "title": "Making it easier to choose and book.",
-                "intro": "Once someone is interested, the website helps them choose a format and take the next step.",
+                "intro": "Once someone is interested, the website helps them choose a format, book or inquire, and know what to expect next.",
                 "layout": "side",
                 "visuals": [
                     {"src":CASES+"merin-services.webp","mobile":CASES+"merin-services-mobile.webp","w":1232,"h":560,"alt":"Color by Merin service cards with visible pricing, inclusions and service details.","markers":[(1,68,19),(2,9,46),(3,14,88)],"mobile_markers":[(1,66,23),(2,12,52),(3,19,88)]}
@@ -80,7 +80,7 @@ PROJECTS = [
                 "notes": [
                     ("Formats match real situations", "Virtual, in-person, two-person and group options help visitors identify the right fit."),
                     ("Price is visible", "Visitors can make an informed decision before reaching out."),
-                    ("Easy to compare, then act", "Consistent service details and online booking where available reduce unnecessary steps."),
+                    ("Easy to compare, then act", "Consistent service details lead to online booking or a tailored inquiry. Virtual clients also have dedicated photo guidance and intake instructions."),
                 ],
             },
         ],
@@ -90,7 +90,7 @@ PROJECTS = [
             ("Structure", "Dedicated services, pricing and FAQ content make it easier for people to find the information they need."),
             ("Messaging", "Service-focused page titles connect color analysis with local markets such as Milwaukee and Chicago."),
             ("Content", "Questions about color seasons, undertones, virtual sessions and gifting help prospective clients understand the service."),
-            ("Technical foundations", "Page descriptions, descriptive image text, a sitemap and responsive layouts create a more useful, discoverable website."),
+            ("Technical foundations", "The domain migration plan included mapping legacy URLs, validating the sitemap and canonical URLs, and checking for outdated branding in search and social previews. These launch checks protect discoverability during a transition."),
         ],
         "seo_example": "Color Analysis in Milwaukee & Chicago | Color by Merin",
         "quote": "Thank you, Dan, for making my brand-new website not only easier for my clients to navigate, but also more client-focused, aesthetically pleasing, and functional!",
