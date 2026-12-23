@@ -17,3 +17,21 @@ The older unused body constants and source assets are retained for migration onl
 - Preserve staging noindex and preview analytics exclusion.
 
 Do not merge to main until the refresh is approved for production.
+
+## Iteration 2 — case studies (staging review)
+- Reusable case study content/renderer: `case_studies.py`; both project routes
+  share the existing layout/tokens and support responsive picture sources,
+  numbered notes, optional before/after, testimonial and related work.
+- Merin: before/after and service/FAQ examples come from the supplied HTML
+  exports. The new brand/story/experience/steps examples come from the approved
+  revised PDF, which contains printed callout numbers; replace with clean source
+  screenshots when available before making them interactive. The original quote
+  and client headshot are used; no projected or invented results.
+- ArtisLux: source homepage/services/work/FAQ and sitemap confirm the decisions
+  described, with real project images from the source repository. No testimonial
+  or measured results included. Confirm public URL/cutover before adding a Visit
+  link (the repository still has preview indexing guards).
+- Copy is for Dan's review; confirm Merin's original business challenge, brand
+  details and specific SEO implementation; confirm ArtisLux project context and
+  launch status. No production release or SEO performance claims in this iteration.
+- Build context keeps all staging pages noindex and excludes production analytics.

@@ -29,6 +29,26 @@
     syncMenu();
   }
 
+  /* Before/after comparison. Both screenshots remain readable without JS. */
+  document.querySelectorAll("[data-comparison]").forEach(function (comparison) {
+    var controls = comparison.querySelector(".case-switch");
+    var buttons = comparison.querySelectorAll("[data-comparison-show]");
+    var panels = comparison.querySelectorAll("[data-comparison-panel]");
+    function show(state) {
+      buttons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.comparisonShow === state));
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.dataset.comparisonPanel !== state;
+      });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () { show(button.dataset.comparisonShow); });
+    });
+    show("after");
+    controls.hidden = false;
+  });
+
   /* ---------- contact form ---------- */
   var form = document.querySelector("[data-validate]");
   if (!form) { return; }

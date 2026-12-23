@@ -172,6 +172,10 @@ CTA_BAND = f"""
 def head(page):
     """<head> for one page, including canonical, social cards and JSON-LD."""
     url = SITE_URL + page["path"]
+    social_image = SITE_URL + page.get("social_image", "/assets/og-image.jpg")
+    social_width = page.get("social_width", 1200)
+    social_height = page.get("social_height", 630)
+    social_alt = page.get("social_alt", "Dan Duyser Digital &mdash; You&rsquo;ve proven the work. Now your website should reflect it.")
     robots = '\n  <meta name="robots" content="noindex, follow">' if NON_PRODUCTION or page.get("noindex") else ""
     schema = ""
     if page.get("schema"):
@@ -201,15 +205,15 @@ def head(page):
   <meta property="og:title" content="{page['title']}">
   <meta property="og:description" content="{page['description']}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE_URL}/assets/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dan Duyser Digital &mdash; You&rsquo;ve proven the work. Now your website should reflect it.">
+  <meta property="og:image" content="{social_image}">
+  <meta property="og:image:width" content="{social_width}">
+  <meta property="og:image:height" content="{social_height}">
+  <meta property="og:image:alt" content="{social_alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{page['title']}">
   <meta name="twitter:description" content="{page['description']}">
-  <meta name="twitter:image" content="{SITE_URL}/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Dan Duyser Digital &mdash; You&rsquo;ve proven the work. Now your website should reflect it.">
+  <meta name="twitter:image" content="{social_image}">
+  <meta name="twitter:image:alt" content="{social_alt}">
 
   <meta name="theme-color" content="#285441">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -887,38 +891,9 @@ PAGES = [
 ]
 
 
-# First-iteration drafts. Replace with the approved case-study renderer in the next PR.
-PROJECT_DRAFTS = [
-    ("color-by-merin", "Color by Merin", "A clearer brand. A better path to booking.",
-     "A brand and website redesign that brings Merin’s expertise to life, establishes a distinctive identity, and makes it easier for clients to discover, understand, and book her services.",
-     "merin-desktop.webp", "Color by Merin homepage"),
-    ("artislux", "ArtisLux", "Bringing the artistry of lighting design online.",
-     "A photography-led website that reflects the craftsmanship behind ArtisLux’s work, showcases its portfolio, supports discovery through search, and creates a clear path to consultation.",
-     "artislux-desktop.webp", "ArtisLux homepage"),
-]
-
-for slug, client, heading, summary, photo, alt in PROJECT_DRAFTS:
-    PAGES.append({
-        "file": f"work/{slug}/index.html",
-        "path": f"/work/{slug}/",
-        "title": f"{client} — Dan Duyser Digital",
-        "description": summary,
-        "noindex": True,
-        "body": f"""<section class="band">
-  <div class="wrap">
-    <div class="draft-project">
-      <a class="text-link" href="/#work">← Selected work</a>
-      <h1>{client}</h1>
-      <p class="lede">{heading}</p>
-      <p>{summary}</p>
-      <img src="/assets/work/{photo}" width="1264" height="790" alt="{alt}">
-      <p class="draft-note">Full case study in progress.</p>
-      <a class="btn" href="/#contact">Let’s talk about your website</a>
-    </div>
-  </div>
-</section>""",
-    })
-
+# Case study pages share the same generator, header/footer and staging guard.
+from case_studies import pages as case_study_pages
+PAGES.extend(case_study_pages())
 
 
 def strip_entities(text):
@@ -938,6 +913,11 @@ The practice is based in Wisconsin and works with clients locally and remotely.
 ## Primary page
 
 - [Dan Duyser Digital]({SITE_URL}/): Overview of services, approach, professional background, and contact information.
+
+## Selected work
+
+- [Color by Merin case study]({SITE_URL}/work/color-by-merin/): Brand identity, positioning, service education, the booking journey, and SEO foundations.
+- [ArtisLux case study]({SITE_URL}/work/artislux/): Photography-led website design, portfolio, inquiry journey, and local SEO foundations.
 
 ## Services
 
