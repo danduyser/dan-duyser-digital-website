@@ -50,3 +50,18 @@ Do not merge to main until the refresh is approved for production.
   based on Dan's confirmation, with no rankings/results claimed.
 - Shared section/subheading typography is lighter and smaller, case challenge
   and decision chapter hierarchy is differentiated; retain strong display type.
+
+## Iteration 4 — progressive disclosure and visual refinement
+- Fixed-position comparison switch overlays the lower-left of the image;
+  44px target around the compact visible control. Static captions remain
+  available to screen readers and both snapshots remain readable without JS.
+- Interactive numbered hotspots reveal one viewport-positioned design note
+  at a time. Map the original printed markers from the supplied screenshot
+  pixel positions; mobile coordinates are independent. Escape/close/outside
+  click dismiss the notes; all notes remain available through a disclosure
+  (expanded without JS). No changes to the original client screenshots.
+- Discovery examples use realistic illustrative search queries, real client
+  photography and visible domain/service details; still no claimed actual
+  rankings, listing screenshots, review counts or performance metrics.
+- Remaining review: confirm rendered desktop/mobile alignment and replace
+  the illustrative examples with verified client screenshots when available.
