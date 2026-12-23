@@ -33,6 +33,8 @@ SERVICE_AREA = "Milwaukee area and remote nationwide"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(HERE, "public")
+# Netlify staging and PR builds must not be indexed or counted in production GA.
+NON_PRODUCTION = os.environ.get("CONTEXT") in {"branch-deploy", "deploy-preview", "preview-server"}
 # Everything Netlify actually serves goes in public/ -- generated pages plus
 # copies of css/, js/, assets/, and favicon.ico. HANDOFF.md, IMAGES.md,
 # README.md, and build.py itself stay at the repo root, outside public/, so
@@ -169,23 +171,24 @@ CTA_BAND = f"""
 def head(page):
     """<head> for one page, including canonical, social cards and JSON-LD."""
     url = SITE_URL + page["path"]
-    robots = '\n  <meta name="robots" content="noindex, follow">' if page.get("noindex") else ""
+    robots = '\n  <meta name="robots" content="noindex, follow">' if NON_PRODUCTION or page.get("noindex") else ""
     schema = ""
     if page.get("schema"):
         schema = '\n  <script type="application/ld+json">%s</script>' % page["schema"]
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
+    analytics = "" if NON_PRODUCTION else """  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WCTC1B3B68"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
     gtag('config', 'G-WCTC1B3B68');
   </script>
-  <meta charset="utf-8">
+"""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{analytics}  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page['title']}</title>
   <meta name="description" content="{page['description']}">
@@ -1114,6 +1117,13 @@ def build():
     with open(os.path.join(PUBLIC_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print("wrote robots.txt")
+
+    # Let crawlers see the explicit noindex directive if they reach a preview.
+    # This header is absent from production builds.
+    if NON_PRODUCTION:
+        with open(os.path.join(PUBLIC_DIR, "_headers"), "w", encoding="utf-8") as f:
+            f.write("/*\n  X-Robots-Tag: noindex, nofollow\n")
+        print("wrote non-production noindex headers")
 
     # /about/, /contact/, /services/, and /approach/ were all real, indexed
     # pages at one point; permanent redirects (not 404s) are required so old
