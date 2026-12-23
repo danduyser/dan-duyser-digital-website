@@ -31,22 +31,20 @@
 
   /* Before/after comparison. Both screenshots remain readable without JS. */
   document.querySelectorAll("[data-comparison]").forEach(function (comparison) {
-    var controls = comparison.querySelector(".case-switch");
-    var buttons = comparison.querySelectorAll("[data-comparison-show]");
+    var toggle = comparison.querySelector("[data-comparison-toggle]");
     var panels = comparison.querySelectorAll("[data-comparison-panel]");
+    if (!toggle || panels.length !== 2) { return; }
     function show(state) {
-      buttons.forEach(function (button) {
-        button.setAttribute("aria-pressed", String(button.dataset.comparisonShow === state));
-      });
+      toggle.setAttribute("aria-checked", String(state === "after"));
       panels.forEach(function (panel) {
         panel.hidden = panel.dataset.comparisonPanel !== state;
       });
     }
-    buttons.forEach(function (button) {
-      button.addEventListener("click", function () { show(button.dataset.comparisonShow); });
+    toggle.addEventListener("click", function () {
+      show(toggle.getAttribute("aria-checked") === "true" ? "before" : "after");
     });
     show("after");
-    controls.hidden = false;
+    toggle.hidden = false;
   });
 
   /* ---------- contact form ---------- */
