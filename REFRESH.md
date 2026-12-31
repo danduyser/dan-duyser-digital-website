@@ -75,3 +75,12 @@ Do not merge to main until the refresh is approved for production.
   spacing without pushing case study imagery unnecessarily far down the page.
 - Lighten the original SMS knockout mark for contrast and keep the footer link
   subordinate to the DDD navigation and contact links.
+
+## Iteration 6 — privacy, ArtisLux launch and process icon
+- Pause Google Analytics on the relaunch candidate; retain Netlify Web Analytics
+  and revise the privacy notice to describe the tools actually in use.
+- Enable ArtisLux's canonical client-site link at https://artislux.us/.
+  Preserve the approved-project imagery and describe SEO foundations without
+  implying confirmed indexing, ranking or traffic results.
+- Separate the three Define cubes while preserving their outline geometry,
+  color and stroke; Discover and Deliver remain unchanged.

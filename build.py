@@ -33,7 +33,7 @@ SERVICE_AREA = "Milwaukee area and remote nationwide"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(HERE, "public")
-# Netlify staging and PR builds must not be indexed or counted in production GA.
+# Netlify staging and PR builds must not be indexed.
 NON_PRODUCTION = os.environ.get("CONTEXT") in {"branch-deploy", "deploy-preview", "preview-server"}
 # Everything Netlify actually serves goes in public/ -- generated pages plus
 # copies of css/, js/, assets/, and favicon.ico. HANDOFF.md, IMAGES.md,
@@ -180,20 +180,10 @@ def head(page):
     schema = ""
     if page.get("schema"):
         schema = '\n  <script type="application/ld+json">%s</script>' % page["schema"]
-    analytics = "" if NON_PRODUCTION else """  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WCTC1B3B68"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-WCTC1B3B68');
-  </script>
-"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-{analytics}  <meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{page['title']}</title>
   <meta name="description" content="{page['description']}">
@@ -794,7 +784,7 @@ PRIVACY_BODY = f"""
   <div class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>Privacy</h1>
-    <p style="color:var(--ink-2); font-size:.875rem; margin-top:14px;">Last updated: August 4, 2026</p>
+    <p style="color:var(--ink-2); font-size:.875rem; margin-top:14px;">Last updated: December 31, 2026</p>
   </div>
 </section>
 
@@ -836,7 +826,7 @@ PRIVACY_BODY = f"""
       <p>You may ask me to delete information you submitted, subject to any legitimate legal or business need to retain it.</p>
 
       <h2>Cookies</h2>
-      <p>This site does not currently use advertising cookies or Google Analytics cookies.</p>
+      <p>This site does not currently use Google Analytics or advertising cookies.</p>
       <p>Some third-party links or services may have their own privacy practices. Their policies apply once you leave this website.</p>
 
       <h2>External links</h2>
