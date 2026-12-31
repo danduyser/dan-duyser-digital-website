@@ -113,7 +113,7 @@ PROJECTS = [
         "summary":"A photography-led website that reflects the craftsmanship behind ArtisLux’s work, showcases its portfolio, supports discovery through search, and creates a clear path to consultation.",
         "business":"Residential landscape lighting design and installation in Milwaukee, Lake Country and Southeast Wisconsin.",
         "scope":["Website strategy","Messaging and content", "Design and build","Portfolio organization","SEO foundations"],
-        "url":"https://www.artislux.us/",
+        "url":"https://artislux.us/",
         "url_label":"Visit artislux.us",
         "thumbnail":WORK+"artislux-desktop.webp",
         "thumbnail_alt":"ArtisLux website homepage, with a warmly illuminated home after dark",
@@ -150,7 +150,7 @@ PROJECTS = [
                 ],
             },
         ],
-        "seo_intro":"The site was built around the services and locations prospective clients search for, with technical foundations to support discoverability when the site is indexed.",
+        "seo_intro":"The site was built around the services and locations prospective clients search for, with technical foundations that support discovery through search.",
         "seo_discovery":{
             "query":"landscape lighting design Milwaukee",
             "domain":"artislux.us",
@@ -319,9 +319,8 @@ def render(project, all_projects):
         testimonial=f'''<section class="testimonial case-testimonial">
           <div class="wrap"><figure><blockquote>“{e(p["quote"])}”</blockquote><figcaption>{img(p["quote_photo"],88,88,"",True)}<div><strong>{e(p["quote_name"])}</strong><span>{e(p["client"])}</span></div></figcaption></figure></div>
         </section>'''
-    # ArtisLux's repository is still configured for noindex preview; its
-    # public URL can be confirmed at review. Omit external link until verified.
-    live_link=(f'<a class="text-link case-live" href="{e(p["url"],quote=True)}">{e(p["url_label"])} <span aria-hidden="true">↗</span></a>' if p["slug"]=="color-by-merin" else "")
+    # Use each client's canonical public URL, not its preview deployment.
+    live_link=(f'<a class="text-link case-live" href="{e(p["url"],quote=True)}">{e(p["url_label"])} <span aria-hidden="true">↗</span></a>' if p.get("url") else "")
     body=f'''<article class="case-study" aria-labelledby="case-title">
       <section class="case-intro"><div class="wrap">
         <a class="text-link case-back" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
