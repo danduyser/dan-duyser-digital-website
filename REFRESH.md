@@ -65,3 +65,13 @@ Do not merge to main until the refresh is approved for production.
   rankings, listing screenshots, review counts or performance metrics.
 - Remaining review: confirm rendered desktop/mobile alignment and replace
   the illustrative examples with verified client screenshots when available.
+
+## Iteration 5 — homepage typography and first impression
+- Retain the established hero and selected work layout; lighten the shared bold
+  token to 700, buttons to 650, and direct contact links to 500.
+- Lead with customer outcomes in the hero supporting copy; align strategy,
+  messaging, SEO and design without the ambiguous phrase ‘design work’.
+- Shorten the hero primary CTA and balance headline, supporting copy, and
+  spacing without pushing case study imagery unnecessarily far down the page.
+- Lighten the original SMS knockout mark for contrast and keep the footer link
+  subordinate to the DDD navigation and contact links.
