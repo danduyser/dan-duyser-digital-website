@@ -4,6 +4,11 @@
 (function () {
   "use strict";
 
+  /* Keep the copyright current even between static site builds. */
+  document.querySelectorAll("[data-current-year]").forEach(function (year) {
+    year.textContent = String(new Date().getFullYear());
+  });
+
   /* Responsive menu: an ordinary visible nav when JS is unavailable. */
   var menu = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
