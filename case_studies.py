@@ -1,8 +1,7 @@
 """Reusable, dependency-free case study modules for the DDD refresh.
 
-The source for Color by Merin is Dan's supplied testimonial and the approved
-Claude study exports. ArtisLux details are grounded in the project's source
-pages. Outcomes are design objectives and delivered functionality, not measured
+Both studies draw on the original client intakes and briefs, approved website
+work, and client-supplied evidence. Search captures are dated observations. Outcomes are design objectives and delivered functionality, not measured
 performance. No invented client quotes or metrics.
 """
 from html import escape
@@ -23,32 +22,33 @@ PROJECTS = [
         "thumbnail": WORK + "merin-desktop.webp",
         "thumbnail_alt": "Color by Merin website homepage",
         "social": (CASES+"merin-after.webp", 1464, 712),
-        "challenge_heading": "Make a personal service easier to understand and book.",
+        "challenge_heading": "Make a personal service easier to trust, choose and book.",
         "challenge": [
-            "Color analysis is hands-on and personal. Someone new to it needs to understand the experience, which format fits their needs, and what they will walk away with before they feel ready to book.",
-            "Merin already used Color by Merin on social media, while her website used her personal name and merinminch.com. I recommended building on the name her audience already knew, securing colorbymerin.com, and establishing a consistent brand around it.",
+            "Merin’s original website was functional, but wordy and didn’t fully communicate the approachable luxury or educational depth of her service. She wanted people to understand why their colors work, feel confident choosing a session, and carry that knowledge into everyday life.",
+            "The most pressing business challenge was booking: a general contact form meant scheduling and payment were handled manually, leaving her time exposed to late cancellations. She also wanted to make virtual color analysis easier to discover and book.",
         ],
         "comparison": {
+            "heading":"From describing a service to showing its value.",
             "before": (CASES+"merin-before.webp", CASES+"merin-before-mobile.webp",1464,712,"Previous Merin Minch homepage, with colorful fabric swatches and a general service heading."),
             "after": (CASES+"merin-after.webp", CASES+"merin-after-mobile.webp",1464,712,"Color by Merin homepage with a client-focused headline, real color draping photography and clear booking and services links."),
             "notes": [
-                ("Positioning", "Lead with the value of color analysis for the client, rather than simply describing the service."),
-                ("Presentation", "A clearer business identity and photography that shows Merin at work."),
-                ("Usability", "Book a session or explore the services before committing."),
+                ("Positioning", "The redesign moved from naming the service to showing what color analysis can do for the client."),
+                ("Presentation", "A cohesive identity and real session photography establish the brand and make the experience tangible."),
+                ("Usability", "Visitors can now explore services or book directly, with clear pricing and expectations."),
             ],
         },
         "chapters": [
             {
                 "title": "Establishing a brand that reflects her expertise.",
-                "intro": "The identity needed to feel like Merin while making her knowledge visible.",
+                "intro": "The identity needed to reflect the approachable luxury and individual attention at the heart of Merin’s business.",
                 "layout": "duo",
                 "visuals": [
                     {"kind":"brand", "src":CASES+"merin-brand-evolution.webp", "w":792,"h":122, "alt":"The previous Merin Minch logo alongside the Color by Merin wordmark."},
-                    {"src": CASES+"merin-story.webp", "mobile":CASES+"merin-story-mobile.webp", "w":1350,"h":632,"alt":"Merin’s About page introducing her approach to personal color analysis alongside her portrait.", "baked":True, "markers":[(3,48.07,23.18),(4,49.07,89.16)], "mobile_markers":[(3,94.78,9.33),(4,95.78,91.53)]},
+                    {"src":CASES+"merin-story-clean.webp","w":1280,"h":725,"alt":"Merin’s About page introducing her approach and pharmacy background alongside her portrait.","markers":[(3,4,10),(4,4,67)],"fullsize":True},
                 ],
                 "notes": [
-                    ("Build on the name she already used", "Make Color by Merin the primary brand, with a consistent visual identity and matching domain that connect her website to the presence she had established on social media."),
-                    ("A quiet frame for color", "A neutral palette and restrained typography allow the client's colors and Merin's photography to stand out."),
+                    ("Build on the name she already used", "Merin already used the name Color by Merin on social media. I recommended making it her primary brand and securing the matching domain. The logomark retained the classic monogram character while giving it a personality fitting her business."),
+                    ("A quiet frame for color", "I chose a neutral palette and restrained typography so the client’s colors and Merin’s photography could stand out."),
                     ("A point of view", "The story leads with the belief that color analysis reveals what is already there rather than changing who you are."),
                     ("Expertise in her own words", "Her background and attention to detail give prospective clients a reason to trust her process."),
                 ],
@@ -58,32 +58,33 @@ PROJECTS = [
                 "intro": "Many people have never had their colors analyzed. The website meets them where they are.",
                 "layout": "stacked",
                 "visuals": [
-                    {"src":CASES+"merin-experience.webp","mobile":CASES+"merin-experience-mobile.webp","w":1600,"h":894,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","baked":True,"markers":[(1,95.91,16.11),(2,4.09,8.17)],"mobile_markers":[(1,90.67,78.93),(2,9.28,11.66)]},
-                    {"src":CASES+"merin-three-steps.webp","mobile":CASES+"merin-three-steps-mobile.webp","w":1600,"h":289,"alt":"Three-step overview: choose your format, discover your colors, put your palette to work.","baked":True,"markers":[(3,3.12,22.84)],"mobile_markers":[(3,9.28,7.83)]},
+                    {"src":CASES+"merin-experience-clean.webp","w":1280,"h":610,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","markers":[(1,10,12),(2,49,20)],"fullsize":True},
+                    {"src":CASES+"merin-process-clean.webp","w":1280,"h":250,"alt":"Three-step overview: choose your format, discover your colors, put your palette to work.","markers":[(3,4,18)],"fullsize":True},
                 ],
                 "notes": [
-                    ("Address an unspoken concern", "Explaining what color analysis is—and what it is not—helps people understand the value before booking."),
-                    ("Show the experience", "Real draping photography makes it easier for a prospective client to picture the session."),
+                    ("Show the experience", "Real draping photography makes it easier for prospective clients to picture a session."),
+                    ("Address an unspoken concern", "The messaging explains what color analysis is—and what it is not. It reflects Merin’s thoughtful, individualized approach across skin tones and her emphasis on teaching clients why their colors work."),
                     ("Make the process clear", "Three straightforward steps connect the session itself to using a personalized palette afterward."),
                 ],
             },
             {
                 "title": "A simpler way to book and get paid.",
-                "intro": "Booking used to begin with a contact form, leaving Merin to follow up, coordinate a time, and typically collect payment during or after the session. The new experience helps clients choose, schedule and pay upfront—reducing day-of logistics and protecting Merin’s time with a clear cancellation policy.",
+                "intro": "Booking used to begin with a contact form, leaving Merin to follow up, coordinate a time, and typically collect payment during or after the session. I streamlined that flow with online scheduling and upfront payment, alongside clear booking and cancellation policies. Clients can now choose the right service and book without unnecessary back-and-forth, and Merin can better protect her time.",
                 "layout": "side",
                 "visuals": [
-                    {"src":CASES+"merin-services.webp","mobile":CASES+"merin-services-mobile.webp","w":1232,"h":560,"alt":"Color by Merin service cards with visible pricing, inclusions and service details.","markers":[(1,68,19),(2,9,46),(3,14,88)],"mobile_markers":[(1,66,23),(2,12,52),(3,19,88)]}
+                    {"src":CASES+"merin-in-person-clean.webp","w":630,"h":620,"alt":"Detail of the in-person service on Color by Merin’s Services page: duration, pricing, personal fit and booking link.","markers":[(1,8,12),(2,8,23),(3,8,82)],"caption":"Detail from the Services page","fullsize":True}
                 ],
                 "workflow": True,
                 "notes": [
-                    ("Formats match real situations", "Virtual, in-person, two-person and group options help visitors identify the right fit."),
+                    ("Help clients choose the right format", "The Services page describes the experience, fit and outcomes for in-person, virtual, two-person and group options."),
                     ("Price is visible", "Visitors can make an informed decision before reaching out."),
                     ("Easy to compare, then act", "Consistent service details lead to online booking and upfront payment, or a tailored inquiry where needed."),
                     ("Protect time and reduce admin", "Upfront payment and a clear cancellation policy reduce the need to chase payments, manage day-of logistics and absorb the risk of late cancellations."),
                 ],
             },
         ],
-        "seo_intro":"Search strategy informed the site's structure, messaging and content from the start—not as an afterthought at launch.",
+        "seo_intro":"Search strategy informed the site’s structure, messaging and content from the start—not as an afterthought at launch. These search captures show the redesigned brand appearing for both a local service query and a branded search.",
+        "seo_evidence":True,
         "seo_discovery": {
             "query":"personal color analysis Milwaukee",
             "domain":"colorbymerin.com",
@@ -119,31 +120,39 @@ PROJECTS = [
         "thumbnail_alt":"ArtisLux website homepage, with a warmly illuminated home after dark",
         "social":(WORK+"artislux-desktop.webp",1264,790),
         "featured":{"src":CASES+"artislux-hero-photo.webp","w":800,"h":534,"alt":"ArtisLux landscape lighting: a warmly illuminated home framed by mature trees."},
-        "challenge_heading":"Show the difference thoughtful lighting makes.",
+        "challenge_heading":"Turn referral credibility into a stronger path to discovery.",
         "challenge":[
-            "Landscape lighting is a visual, highly personal service. Homeowners need to see the difference it makes to a familiar property and understand the care behind the work.",
-            "The Wix-to-Netlify rebuild was an opportunity to make the photography and ArtisLux’s design-led approach central to the experience, organize the portfolio and create a clear route to a conversation.",
+            "ArtisLux had built a referral-driven business and a portfolio of high-quality work, but the original site was doing little to help new homeowners discover the business through search. For people referred by others, the site also needed to reinforce trust and inspire a conversation.",
+            "The opportunity was to position ArtisLux as a design-led partner for homeowners already invested in their homes and landscapes, rather than another lighting installer. The founder’s fine-art background and roughly two decades of residential landscape design experience gave that story real substance.",
         ],
+        "comparison":{
+            "heading":"From a gallery to a design-led experience.",
+            "before":(CASES+"artislux-home-before.webp",None,1363,936,"Previous ArtisLux homepage with a photo, illuminated logo and small navigation."),
+            "after":(CASES+"artislux-home-after.webp",None,1363,936,"Redesigned ArtisLux homepage with the same property imagery, an outcome-focused headline, navigation and a conversation CTA."),
+            "notes":[
+                ("Positioning","The redesign connects the photography to what homeowners value: enjoying their homes and landscapes after sunset."),
+                ("Credibility","A more coherent portfolio, founder story and project photography make the quality of the work easier to judge."),
+                ("Path to consultation","Clear navigation and a consistent invitation guide referrals and new visitors toward a conversation."),
+            ],
+        },
         "chapters":[
             {
                 "title":"Letting the work speak first.",
-                "intro":"Rather than describing lighting as a list of products, the homepage shows what it can do for a home.",
+                "intro":"I made the photography the lead, supported by language that speaks to the homeowner’s experience. The portfolio, founder story, testimonials and process help visitors understand the expertise behind the work.",
                 "layout":"stacked",
-                "visuals":[{"src":WORK+"artislux-desktop.webp","w":1264,"h":790,"alt":"ArtisLux homepage, with full-width night photography, a portfolio link, FAQ link and Begin a Conversation button.","markers":[(1,55,39),(2,14,92),(3,76,5)]}],
+                "visuals":[{"src":CASES+"artislux-home-after.webp","w":1363,"h":936,"alt":"ArtisLux homepage, with full-width night photography, a portfolio link, FAQ link and Begin a Conversation button.","markers":[(1,76,5),(2,50,44),(3,19,93)],"fullsize":True}],
                 "notes":[
-                    ("Photography leads", "The finished work makes the case for design-led lighting immediately."),
+                    ("Give visitors room to explore", "Dedicated Work, Services, About and FAQ pages give referred and search-driven visitors ways to explore the work and expertise before inquiring."),
+                    ("Photography leads", "The finished work makes the case for design-led lighting immediately, without relying on product specifications."),
                     ("One clear invitation", "The homepage and navigation offer the same primary action: Begin a Conversation."),
-                    ("Give visitors room to explore", "Dedicated Work and FAQ pages accommodate people who want to see more or get answers before making an inquiry."),
                 ],
             },
             {
                 "title":"Making the value of design visible.",
-                "intro":"A before-and-after lighting comparison helps homeowners understand the difference the service can make to the same property.",
-                "layout":"duo-equal",
-                "visuals":[
-                    {"src":CASES+"artislux-unlit.webp","w":1100,"h":735,"alt":"A property in Elm Grove at night before landscape lighting design.","caption":"Before lighting design","markers":[(1,12,12)]},
-                    {"src":CASES+"artislux-lit.webp","w":1100,"h":735,"alt":"The same property with ArtisLux lighting emphasizing its trees and architecture.","caption":"After lighting design","markers":[(2,88,12)]},
-                ],
+                "intro":"The actual website uses an interactive before-and-after comparison to show the impact of lighting on the same property. Try it here.",
+                "layout":"stacked",
+                "visuals":[],
+                "slider":True,
                 "notes":[
                     ("A meaningful comparison", "The website’s interactive comparison holds the property constant so visitors can see the role of lighting."),
                     ("Build confidence through real projects", "A dedicated portfolio invites prospective clients to explore finished work and imagine what thoughtful lighting could do for their own home."),
@@ -224,34 +233,63 @@ def visual(v,section_id="",lazy=True,items=()):
     for n,x,y in v.get("markers",[]):
         mx,my=mobile.get(n,(x,y))
         markers+=marker(n,section_id,items,f'--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%',v.get("baked",False))
-    caption=f'<figcaption>{escape(v["caption"])}</figcaption>' if v.get("caption") else ""
+    fullsize=f' <a class="case-image-link" href="{escape(v["src"])}" target="_blank" rel="noopener">View full-size capture <span aria-hidden="true">↗</span></a>' if v.get("fullsize") else ""
+    caption=f'<figcaption>{escape(v.get("caption",""))}{fullsize}</figcaption>' if v.get("caption") or fullsize else ""
     return f'<figure class="case-visual"><div class="case-image">{picture(v["src"],v["w"],v["h"],v["alt"],v.get("mobile"),lazy)}{markers}</div>{caption}</figure>'
 
 
 def comparison(c):
     panels=""
+    mobile_class=" case-feature--mobile-comparison" if c["after"][1] else ""
     for state in ("before","after"):
         src,mobile,w,h,alt=c[state]
         caption="Previous website" if state=="before" else "Redesigned website"
         panels+=f'<figure id="comparison-{state}" class="case-comparison-panel" data-comparison-panel="{state}">{picture(src,w,h,alt,mobile,lazy=(state=="before"))}<figcaption class="case-comparison-caption">{caption}</figcaption></figure>'
-    return f'''<section class="band band--mist case-feature">
+    return f'''<section class="band band--mist case-feature{mobile_class}">
       <div class="wrap" data-comparison>
-        <div class="case-comparison-heading"><p class="eyebrow">Before and after</p><h2>What changed.</h2></div>
-        <div class="case-comparison-images">{panels}
+        <div class="case-comparison-heading">
+          <div><h2>{escape(c["heading"])}</h2><p>Switch between the original homepage and the redesign.</p></div>
           <button class="case-switch" type="button" role="switch" aria-checked="true"
             aria-label="Show redesigned website" aria-controls="comparison-before comparison-after" data-comparison-toggle hidden>
             <span class="case-switch-pill" aria-hidden="true"><span class="case-switch-before">Before</span><span class="case-switch-track"><span></span></span><span class="case-switch-after">After</span></span>
           </button>
         </div>
+        <div class="case-comparison-images" style="--comparison-ratio:{c['after'][2]} / {c['after'][3]}">{panels}</div>
         {notes(c["notes"],"comparison")}
       </div>
     </section>'''
+
+
+def lighting_slider():
+    # Port of ArtisLux's homepage .ba component, with its original image pair.
+    return f'''<figure class="case-lighting">
+      <div class="case-ba" data-case-ba>
+        <div class="case-ba__panel">{img(CASES+"artislux-slider-before.webp",1800,1203,"Elm Grove property before landscape lighting.")}<span class="case-ba__lbl case-ba__lbl--l">Before</span></div>
+        <div class="case-ba__panel case-ba__after">{img(CASES+"artislux-slider-after.webp",1800,1203,"The same property after ArtisLux landscape lighting.")}<span class="case-ba__lbl case-ba__lbl--r">After</span></div>
+        <div class="case-ba__handle" aria-hidden="true" hidden></div>
+        <span class="case-ba__hint" aria-hidden="true" hidden>Drag</span>
+        <input class="case-ba__range" type="range" min="0" max="100" value="50" aria-label="Lighting comparison: move the divider" hidden>
+      </div>
+      <figcaption>Drag the divider, or use the arrow keys, to see how lighting changes the same property.</figcaption>
+    </figure>'''
 
 
 def booking_workflow(sid,items):
     return f'''<div class="case-workflow" aria-label="Booking process before and after">
       <div><p class="case-workflow-label">Before</p><ol><li>Submit a contact form</li><li>Coordinate the appointment manually</li><li>Collect payment during or after the session</li></ol></div>
       <div><p class="case-workflow-label">{marker(4,sid,items)} Now</p><ol><li>Choose a service</li><li>Select a time and pay upfront</li><li>Arrive ready for the session</li></ol><p class="case-workflow-policy">Clear cancellation policy communicated ahead of time.</p></div>
+    </div>'''
+
+
+def search_evidence():
+    def capture(name,w,h,alt,caption):
+        src=CASES+name
+        return f'<figure><a href="{src}" target="_blank" rel="noopener" aria-label="Open full-size search capture: {escape(caption)}">{img(src,w,h,alt)}</a><figcaption>{escape(caption)}</figcaption></figure>'
+    return f'''<div class="case-seo-evidence">
+      <div>{capture("merin-search-local.webp",960,785,"Google search for color analysis Milwaukee, showing Color by Merin in an organic result and the AI Overview.","Local service search · color analysis milwaukee")}</div>
+      <div>{capture("merin-search-brand.webp",960,960,"Google branded search for Color by Merin showing the website and sitelinks.","Branded search · color by merin")}
+      {capture("merin-business-profile.webp",520,305,"Color by Merin Google Business Profile with business name, category and service-area map.","Google Business Profile · detail")}</div>
+      <p class="case-seo-evidence-caption">Actual Google search captures supplied December 31, 2026, cropped to the relevant results. Search results vary by location and over time. Select an image to view it full-size.</p>
     </div>'''
 
 
@@ -298,6 +336,13 @@ def render(project, all_projects):
         visuals=''.join(visual(v,sid,items=c["notes"]) for v in c["visuals"])
         if c.get("workflow"):
             visuals += booking_workflow(sid,c["notes"])
+        if c.get("slider"):
+            chapters+=f'''<section class="case-chapter" aria-labelledby="{sid}">
+              <div class="case-chapter-heading"><h3 id="{sid}">{e(c["title"])}</h3><p>{e(c["intro"])}</p></div>
+              {lighting_slider()}
+              {notes(c["notes"],sid)}
+            </section>'''
+            continue
         chapters+=f'''<section class="case-chapter" aria-labelledby="{sid}" data-case-chapter>
           <div class="case-chapter-heading"><h3 id="{sid}">{e(c["title"])}</h3><p>{e(c["intro"])}</p></div>
           <div class="case-chapter-layout case-layout--{c["layout"]}">
@@ -313,7 +358,8 @@ def render(project, all_projects):
     for i,(title,body) in enumerate(p["seo"]):
         example=f'<p class="case-seo-example">{e(p["seo_example"])}</p>' if i==1 and not p.get("seo_discovery") else ""
         seo_parts+=f'<li><h3>{e(title)}</h3><p>{e(body)}</p>{example}</li>'
-    seo_visual=discovery_preview(p) if p.get("seo_discovery") else (visual(p["seo_visual"]) if p.get("seo_visual") else "")
+    seo_visual="" if p.get("seo_evidence") else (discovery_preview(p) if p.get("seo_discovery") else (visual(p["seo_visual"]) if p.get("seo_visual") else ""))
+    evidence=search_evidence() if p.get("seo_evidence") else ""
     testimonial=""
     if p.get("quote"):
         testimonial=f'''<section class="testimonial case-testimonial">
@@ -323,9 +369,9 @@ def render(project, all_projects):
     live_link=(f'<a class="text-link case-live" href="{e(p["url"],quote=True)}">{e(p["url_label"])} <span aria-hidden="true">↗</span></a>' if p.get("url") else "")
     body=f'''<article class="case-study" aria-labelledby="case-title">
       <section class="case-intro"><div class="wrap">
-        <a class="text-link case-back" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
+        <a class="case-back" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
         <div class="case-intro-grid">
-          <div><p class="eyebrow">{e(p["client"])} · Case study</p><h1 id="case-title">{e(p["headline"][0])}<span>{e(p["headline"][1])}</span></h1><p class="case-summary">{e(p["summary"])}</p>{live_link}</div>
+          <div><h1 id="case-title">{e(p["headline"][0])}<span>{e(p["headline"][1])}</span></h1><p class="case-summary">{e(p["summary"])}</p>{live_link}</div>
           <dl class="case-meta"><div><dt>Client</dt><dd>{e(p["client"])}</dd></div><div><dt>Business</dt><dd>{e(p["business"])}</dd></div><div><dt>Scope of work</dt><dd><ul>{scope}</ul></dd></div></dl>
         </div>
       </div></section>
@@ -338,6 +384,7 @@ def render(project, all_projects):
       <section class="band case-seo"><div class="wrap">
         <div><p class="eyebrow">SEO and discoverability</p><h2>Built to be found,<br>not just admired.</h2><p class="case-seo-intro">{e(p["seo_intro"])}</p>{seo_visual}</div>
         <ul class="case-seo-list">{seo_parts}</ul>
+        {evidence}
       </div></section>
       {testimonial}
       <section class="band band--mist case-related"><div class="wrap"><h2>Related work</h2><div class="case-related-grid">

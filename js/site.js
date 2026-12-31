@@ -48,6 +48,26 @@
     toggle.hidden = false;
   });
 
+  /* ArtisLux's actual native-range lighting comparison. */
+  document.querySelectorAll("[data-case-ba]").forEach(function (ba) {
+    var range = ba.querySelector(".case-ba__range");
+    if (!range) return;
+    function setSplit() {
+      var n=Number(range.value);
+      ba.style.setProperty("--split", n+"%");
+      range.setAttribute("aria-valuetext", n+"% before, "+(100-n)+"% after");
+    }
+    function touched() { ba.classList.add("is-touched"); }
+    range.addEventListener("input",function () { setSplit(); touched(); });
+    range.addEventListener("pointerdown",touched);
+    range.addEventListener("focus",touched);
+    ba.classList.add("is-enhanced");
+    ba.querySelector(".case-ba__handle").hidden=false;
+    ba.querySelector(".case-ba__hint").hidden=false;
+    range.hidden=false;
+    setSplit();
+  });
+
   /* Case study callouts: one anchored, dismissible note at a time. All notes
      remain available in the expanded disclosure when JS is unavailable. */
   var activeNote = null;

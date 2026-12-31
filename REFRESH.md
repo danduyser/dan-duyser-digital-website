@@ -84,3 +84,10 @@ Do not merge to main until the refresh is approved for production.
   implying confirmed indexing, ranking or traffic results.
 - Separate the three Define cubes while preserving their outline geometry,
   color and stroke; Discover and Deliver remain unchanged.
+
+## Iteration 7 — case study evidence and interactions
+- Review original client intakes and briefs; distinguish initial challenges and completed decisions from current functionality. Do not invent performance metrics.
+- Simplify case-study header, move homepage switch into a labeled control above the image, and use circular native hotspots in reading order.
+- Replace baked CBM annotations with clean website captures, including the Services page detail; add the supplied dated real search captures, cropped to relevant evidence.
+- Preserve the original ArtisLux Wix homepage before domain migration; compare to the approved Netlify homepage and port the actual original lighting-comparison component with its original 1800px photograph pair.
+- Refine homepage hero support copy. Staging only; do not merge to main until approved.
