@@ -25,8 +25,8 @@ PROJECTS = [
         "social": (CASES+"merin-after.webp", 1464, 712),
         "challenge_heading": "Make a personal service easier to trust, choose and book.",
         "challenge": [
-            "Merin’s original website was functional, but wordy and didn’t fully communicate the approachable luxury or educational depth of her service. She wanted people to understand why their colors work, feel confident choosing a session, and carry that knowledge into everyday life.",
-            "The most pressing business challenge was booking: a general contact form meant scheduling and payment were handled manually, leaving her time exposed to late cancellations. She also wanted to make virtual color analysis easier to discover and book.",
+            "Merin wanted her website to better communicate the approachable luxury and educational depth of her service. She wanted people to understand why their colors work, feel confident choosing a session, and carry that knowledge into everyday life.",
+            "A general contact form required manual scheduling and payment coordination. The goal was to simplify booking for her clients, protect her time with clear cancellation policies, and make virtual color analysis easier to discover and book.",
         ],
         "comparison": {
             "heading":"From describing a service to showing its value.",
@@ -45,7 +45,7 @@ PROJECTS = [
                 "layout": "duo",
                 "visuals": [
                     {"kind":"brand", "src":CASES+"merin-brand-evolution.webp", "w":792,"h":122, "alt":"The previous Merin Minch logo alongside the Color by Merin wordmark."},
-                    {"src":CASES+"merin-story-clean.webp","w":1280,"h":725,"alt":"Merin’s About page introducing her approach and pharmacy background alongside her portrait.","markers":[(3,4,10),(4,4,67)]},
+                    {"src":CASES+"merin-story-clean.webp","w":1280,"h":725,"alt":"Merin’s About page introducing her approach and pharmacy background alongside her portrait.","markers":[(3,4,7),(4,43,66)],"mobile_markers":[(3,5,7),(4,44,66)]},
                 ],
                 "notes": [
                     ("Build on the name she already used", "Merin already used the name Color by Merin on social media. I recommended making it her primary brand and securing the matching domain. The logomark retained the classic monogram character while giving it a personality fitting her business."),
@@ -59,7 +59,7 @@ PROJECTS = [
                 "intro": "Many people have never had their colors analyzed. The website meets them where they are.",
                 "layout": "stacked",
                 "visuals": [
-                    {"src":CASES+"merin-experience-clean.webp","w":1280,"h":610,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","markers":[(1,10,12),(2,49,20)]},
+                    {"src":CASES+"merin-experience-clean.webp","w":1280,"h":610,"alt":"Website section showing Merin working with a client and explaining that color analysis is more than a category.","markers":[(1,7.5,12),(2,50.5,10)],"mobile_markers":[(1,7,12),(2,52,9)]},
                     {"src":CASES+"merin-process-clean.webp","w":1280,"h":250,"alt":"Three-step overview: choose your format, discover your colors, put your palette to work.","markers":[(3,4,18)]},
                 ],
                 "notes": [
@@ -116,7 +116,7 @@ PROJECTS = [
         "featured":{"src":CASES+"artislux-hero-photo.webp","w":800,"h":534,"alt":"ArtisLux landscape lighting: a warmly illuminated home framed by mature trees."},
         "challenge_heading":"Turn referral credibility into a stronger path to discovery.",
         "challenge":[
-            "ArtisLux had built a referral-driven business and a portfolio of high-quality work, but the original site was doing little to help new homeowners discover the business through search. For people referred by others, the site also needed to reinforce trust and inspire a conversation.",
+            "ArtisLux had built a referral-driven business and a portfolio of high-quality work. Andrew wanted his website to support homeowners discovering the business through search as well as those referred by others, helping both audiences build trust and begin a conversation.",
             "The opportunity was to position ArtisLux as a design-led partner for homeowners already invested in their homes and landscapes, rather than another lighting installer. The founder’s fine-art background and roughly two decades of residential landscape design experience gave that story real substance.",
         ],
         "comparison":{
@@ -134,7 +134,7 @@ PROJECTS = [
                 "title":"Letting the work speak first.",
                 "intro":"I designed the portfolio to make the artistry of the work tangible. A photography-led layout invites exploration, with a consistent invitation to begin a conversation wherever visitors are on the site.",
                 "layout":"stacked",
-                "visuals":[{"src":CASES+"artislux-work-gallery.webp","w":1363,"h":864,"alt":"ArtisLux Selected Work page with a photography-led gallery of illuminated homes and outdoor spaces, and a persistent Begin a Conversation button in the header.","markers":[(1,80.7,4.5),(2,3,15),(3,50,64)],"mobile_markers":[(1,80.7,4.5),(2,4,15)]}],
+                "visuals":[{"src":CASES+"artislux-work-gallery.webp","w":1363,"h":864,"alt":"ArtisLux Selected Work page with a photography-led gallery of illuminated homes and outdoor spaces, and a persistent Begin a Conversation button in the header.","markers":[(1,94,4.4),(2,2.6,15),(3,50,64)],"mobile_markers":[(1,95,10),(2,35,15),(3,50,64)]}],
                 "notes":[
                     ("One clear invitation", "A prominent Begin a Conversation button stays in the header across pages. Prospects can take the next step whenever they are ready, without returning to the homepage."),
                     ("Give the portfolio a purpose", "A dedicated Work page gives referred and search-driven visitors a place to explore completed projects and build confidence in ArtisLux’s expertise."),
@@ -176,10 +176,11 @@ def img(src,w,h,alt,lazy=True,cls=""):
     return f'<img class="{escape(cls)}" src="{escape(src)}" width="{w}" height="{h}" alt="{escape(alt)}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high" decoding="async"')+'>'
 
 
-def picture(src,w,h,alt,mobile=None,lazy=True):
+def picture(src,w,h,alt,mobile=None,lazy=True,mobile_size=None):
     image=img(src,w,h,alt,lazy)
     if mobile:
-        return f'<picture><source media="(max-width: 640px)" srcset="{escape(mobile)}">{image}</picture>'
+        size = f' width="{mobile_size[0]}" height="{mobile_size[1]}"' if mobile_size else ""
+        return f'<picture><source media="(max-width: 640px)" srcset="{escape(mobile)}"{size}>{image}</picture>'
     return image
 
 
@@ -268,30 +269,31 @@ def lighting_slider():
 
 
 def booking_journey():
-    def stage(src,w,h,alt,title,copy,cls=""):
+    def stage(src,w,h,alt,title,copy,cls="",mobile_size=None):
         return f'''<figure class="case-booking-stage {cls}">
-            {img(CASES+src,w,h,alt)}
+            {picture(CASES+src,w,h,alt,CASES+src.replace(".webp","-mobile.webp"),mobile_size=mobile_size)}
             <figcaption><h4>{escape(title)}</h4><p>{escape(copy)}</p></figcaption>
           </figure>'''
     return f'''<div class="case-booking-journey">
-      {stage("merin-booking-service.webp",1180,620,"In-person color analysis service details, pricing, and booking button on Color by Merin’s Services page.","Choose the right service","Clear service details, pricing and expectations help clients decide what fits their needs.","case-booking-stage--entry")}
+      {stage("merin-booking-service.webp",1180,620,"In-person color analysis service details, pricing, and booking button on Color by Merin’s Services page.","Choose the right service","Clear service details, pricing and expectations help clients decide what fits their needs.","case-booking-stage--entry",mobile_size=(605,550))}
       <div class="case-booking-paths">
-        {stage("merin-booking-calendar.webp",1445,923,"Calendly scheduling screen for in-person color analysis with available dates and times.","Book an in-person session","Clients choose an available time and pay upfront, reducing scheduling and day-of payment logistics.")}
-        {stage("merin-booking-virtual.webp",1298,842,"Color by Merin virtual color analysis product page with pricing and Get started action.","Purchase a virtual analysis","Clients can purchase virtual analysis directly online without having to schedule an in-person appointment.")}
+        {stage("merin-booking-calendar.webp",1445,923,"Calendly scheduling screen for in-person color analysis with available dates and times.","Book an in-person session","Clients choose an available time and pay upfront, reducing scheduling and day-of payment logistics.",mobile_size=(939,760))}
+        {stage("merin-booking-virtual.webp",1298,842,"Color by Merin virtual color analysis product page with pricing and Get started action.","Purchase a virtual analysis","Clients can purchase virtual analysis directly online without having to schedule an in-person appointment.",mobile_size=(625,695))}
       </div>
     </div>'''
 
 
-def search_capture(name,w,h,alt,caption,cls=""):
-    return f'<figure class="case-seo-capture {cls}">{img(CASES+name,w,h,alt)}<figcaption>{escape(caption)}</figcaption></figure>'
+def search_capture(name,w,h,alt,caption,cls="",mobile=None,mobile_size=None,extra=""):
+    return f'<figure class="case-seo-capture {cls}">{picture(CASES+name,w,h,alt,CASES+mobile if mobile else None,mobile_size=mobile_size)}{extra}<figcaption>{escape(caption)}</figcaption></figure>' 
 
 
 def search_local():
-    return search_capture("merin-search-local.webp",960,785,"Google search for color analysis Milwaukee, showing Color by Merin in an organic result and the AI Overview.","Local service search · color analysis Milwaukee")
+    return search_capture("merin-search-local.webp",960,785,"Google search for color analysis Milwaukee, showing Color by Merin in an organic result.","Local service search · color analysis Milwaukee · December 31, 2026",mobile="merin-search-local-mobile.webp",mobile_size=(790,365))
 
 
 def search_brand():
-    return search_capture("merin-search-brand-profile.webp",1535,500,"Branded Google search for Color by Merin alongside its business profile with service-area map.","Branded search and Google Business Profile · December 31, 2026","case-seo-evidence")
+    profile = img(CASES+"merin-search-profile-mobile.webp",550,325,"Color by Merin Google Business Profile with service-area map.",cls="case-seo-mobile-profile")
+    return search_capture("merin-search-brand-profile.webp",1535,500,"Branded Google search for Color by Merin.","Branded search and Google Business Profile · December 31, 2026","case-seo-evidence",mobile="merin-search-brand-mobile.webp",mobile_size=(936,500),extra=profile)
 
 
 def discovery_preview(p):
@@ -394,7 +396,7 @@ def render(project, all_projects):
       {testimonial}
       <section class="band band--mist case-related"><div class="wrap"><h2>Related work</h2><div class="case-related-grid">
         <a class="work-image-link" href="/work/{related["slug"]}/" tabindex="-1" aria-hidden="true">{img(related["thumbnail"],1264,790,related["thumbnail_alt"])}</a>
-        <div><p class="project-name">{e(related["client"])}</p><h3>{e(" ".join(related["headline"]))}</h3><p>{e(related["summary"])}</p><a class="text-link" href="/work/{related["slug"]}/">Read the case study <span aria-hidden="true">→</span></a></div>
+        <div><p class="project-name">{e(related["client"])}</p><h3><span>{e(related["headline"][0])}</span> <span>{e(related["headline"][1])}</span></h3><p>{e(related["summary"])}</p><a class="text-link" href="/work/{related["slug"]}/">Read the case study <span aria-hidden="true">→</span></a></div>
       </div></div></section>
       <section class="band case-contact"><div class="wrap"><div><h2>What should your website help people do?</h2><p>Tell me about your business and what you want your website to accomplish. We’ll figure out the right next step together.</p></div><div class="case-contact-action"><a class="btn" href="/#contact">Let’s talk about your website</a><p>Or email <a href="mailto:dan@danduyserdigital.com">dan@danduyserdigital.com</a></p></div></div></section>
     </article>'''

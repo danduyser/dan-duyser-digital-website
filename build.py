@@ -12,6 +12,7 @@ Adding /work later: add an entry to NAV and a new page dict to PAGES.
 import os
 import re
 import shutil
+from datetime import date
 
 # --- things to change before launch -----------------------------------------
 SITE_URL = "https://danduyserdigital.com"       # no trailing slash
@@ -282,7 +283,7 @@ def footer(page):
         <a class="sms-link" href="https://simplemanstudios.com"><img src="/assets/brand/simple-man-studios.svg" width="24" height="24" alt="">Simple Man Studios</a>
       </div>
     </div>
-    <div class="foot-bottom"><p>© 2026 Dan Duyser Digital · <a href="/privacy/">Privacy</a></p></div>
+    <div class="foot-bottom"><p>© <span data-current-year>{date.today().year}</span> Dan Duyser Digital · <a href="/privacy/">Privacy</a></p></div>
   </div>
 </footer>
 <script src="/js/site.js" defer></script>

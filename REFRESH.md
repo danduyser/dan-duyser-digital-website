@@ -105,3 +105,11 @@ Do not merge to main until the refresh is approved for production.
   a concise dated caption rather than a separate explanation.
 - Keep lighting comparison labels above the clipped image, clarify its
   headline, and preserve keyboard operation. Staging only.
+
+## Iteration 9 — prelaunch QA
+- Retain preview-only noindex meta/header and production indexing; test both build contexts.
+- Move the numbered markers away from client-site text; retain circular controls and full touch targets.
+- Use tighter, responsive crops of the actual booking and search screenshots; split the branded search and Business Profile only on small screens, and date both captures.
+- Keep the related headlines on separate sentence/phrase lines. Render the footer year at build time and refresh it at runtime.
+- Frame client challenges around the business objectives without making unsupported performance claims; ask each client to confirm the challenge copy before launch.
+- Confirm contact form notification delivery with a labeled real submission before production launch; repeat on production after launch.
