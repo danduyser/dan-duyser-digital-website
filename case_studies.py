@@ -134,7 +134,7 @@ PROJECTS = [
                 "title":"Letting the work speak first.",
                 "intro":"I designed the portfolio to make the artistry of the work tangible. A photography-led layout invites exploration, with a consistent invitation to begin a conversation wherever visitors are on the site.",
                 "layout":"stacked",
-                "visuals":[{"src":CASES+"artislux-work-gallery.webp","w":1363,"h":864,"alt":"ArtisLux Selected Work page with a photography-led gallery of illuminated homes and outdoor spaces, and a persistent Begin a Conversation button in the header.","markers":[(1,76,4.5),(2,24,15),(3,50,64)]}],
+                "visuals":[{"src":CASES+"artislux-work-gallery.webp","w":1363,"h":864,"alt":"ArtisLux Selected Work page with a photography-led gallery of illuminated homes and outdoor spaces, and a persistent Begin a Conversation button in the header.","markers":[(1,80.7,4.5),(2,3,15),(3,50,64)],"mobile_markers":[(1,80.7,4.5),(2,4,15)]}],
                 "notes":[
                     ("One clear invitation", "A prominent Begin a Conversation button stays in the header across pages. Prospects can take the next step whenever they are ready, without returning to the homepage."),
                     ("Give the portfolio a purpose", "A dedicated Work page gives referred and search-driven visitors a place to explore completed projects and build confidence in ArtisLux’s expertise."),
