@@ -91,3 +91,17 @@ Do not merge to main until the refresh is approved for production.
 - Replace baked CBM annotations with clean website captures, including the Services page detail; add the supplied dated real search captures, cropped to relevant evidence.
 - Preserve the original ArtisLux Wix homepage before domain migration; compare to the approved Netlify homepage and port the actual original lighting-comparison component with its original 1800px photograph pair.
 - Refine homepage hero support copy. Staging only; do not merge to main until approved.
+
+## Iteration 8 — case study polish
+- Add authentic client wordmarks above both headlines; adapt the ArtisLux
+  white wordmark to dark text for the light case-study surface.
+- Clarify the scope of brand storytelling, portfolio design and presentation,
+  and the sitewide consultation action; replace repeated homepage imagery
+  with the approved Work gallery capture.
+- Show Color by Merin's actual service selection, in-person scheduling and
+  alternative virtual purchase paths. Remove full-size capture links.
+- Place local search evidence beneath the SEO introduction and the combined
+  branded search and business-profile capture across the full width. Retain
+  a concise dated caption rather than a separate explanation.
+- Keep lighting comparison labels above the clipped image, clarify its
+  headline, and preserve keyboard operation. Staging only.
