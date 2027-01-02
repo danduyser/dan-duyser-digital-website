@@ -909,7 +909,6 @@ The practice is based in Wisconsin and works with clients locally and remotely.
 
 - [Color by Merin case study]({SITE_URL}/work/color-by-merin/): Brand identity, positioning, service education, the booking journey, and SEO foundations.
 - [ArtisLux case study]({SITE_URL}/work/artislux/): Photography-led website design, portfolio, inquiry journey, and local SEO foundations.
-- [Les Didier Archive case study]({SITE_URL}/work/les-didier/): Personal project; a searchable family art archive, curated galleries, historical storytelling, and a contribution workflow.
 
 ## Services
 
