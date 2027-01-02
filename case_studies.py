@@ -1,7 +1,8 @@
 """Reusable, dependency-free case study modules for the DDD refresh.
 
-Both studies draw on the original client intakes and briefs, approved website
-work, and client-supplied evidence. Search captures are dated observations. Outcomes are design objectives and delivered functionality, not measured
+Client studies draw on the original intakes and briefs, approved website
+work, and client-supplied evidence. The archive study draws on the public site
+and its documented implementation. Search captures are dated observations. Outcomes are design objectives and delivered functionality, not measured
 performance. No invented client quotes or metrics.
 """
 from html import escape
@@ -168,6 +169,91 @@ PROJECTS = [
         ],
         "seo_example":"Landscape Lighting Services | Milwaukee & Lake Country | ArtisLux",
         "related":"color-by-merin",
+    },
+    {
+        "slug": "les-didier",
+        "client": "Les Didier Archive",
+        "logo": (CASES+"les-client-logo.svg",3124,1031),
+        "meta_label": "Project",
+        "meta_value": "Les Didier Archive · Personal project",
+        "business_label": "Purpose",
+        "business": "A public digital archive of the life and work of Wisconsin wildlife artist Les Didier, my grandfather.",
+        "headline": ("Preserving a legacy.", "Making it accessible."),
+        "summary": "A digital archive that brings a lifetime of artwork together, makes the collection easy to explore, and gives the family a way to preserve the stories behind it.",
+        "scope": ["Archive strategy", "Information architecture & taxonomy", "Editorial storytelling", "Design and development", "Content workflow", "SEO foundations"],
+        "url": "https://lesdidier.com/",
+        "url_label": "Visit lesdidier.com",
+        "thumbnail": CASES+"les-home.webp",
+        "thumbnail_alt": "Les Didier Archive homepage featuring an eagle painting and the artist’s signature.",
+        "social": (CASES+"les-home.webp",1333,926),
+        "featured": {"src":CASES+"les-home.webp","w":1333,"h":926,"alt":"The archive homepage opens with a painting of a bald eagle in flight, the artist’s name and signature, and simple navigation.","caption":"Les Didier Archive homepage. Artwork © the heirs of Les Didier."},
+        "challenge_heading": "Bring a lifetime of work together without losing its story.",
+        "challenge": [
+            "My grandfather spent decades painting the wildlife and landscapes he loved. His paintings, photographs and stories were scattered among family members, making it difficult to see the breadth of his work or pass that knowledge down.",
+            "The goal was more than a gallery of images. I wanted the archive to feel like a visit to a small museum: a place to discover the art, understand the artist, connect related works, and keep adding to the record as new information surfaces.",
+        ],
+        "chapters": [
+            {
+                "title": "Letting the artwork lead.",
+                "intro": "The site opens with a single painting and the artist’s name. There is no sales pitch or competing call to action. A restrained visual identity, built around Les’s own signature, gives the artwork room to speak.",
+                "layout": "stacked",
+                "visuals": [{"src":CASES+"les-galleries.webp","w":1090,"h":806,"alt":"The Galleries page presents paintings in themed collections, including Garden Birds and Marsh and Water.","caption":"Curated galleries. Artwork © the heirs of Les Didier.","markers":[(1,49,7),(2,50,45)]}],
+                "notes": [
+                    ("A quiet visual frame", "Neutral surfaces, editorial typography and generous space keep the focus on Les’s art rather than the website itself."),
+                    ("Curated, not just displayed", "The galleries tell a visual story through recurring subjects, places and seasons, with artwork selected and arranged to invite exploration."),
+                ],
+            },
+            {
+                "title": "Making a growing collection easy to explore.",
+                "intro": "Not everyone arrives with the title of a painting in mind. The archive supports both browsing out of curiosity and looking for something specific.",
+                "layout": "stacked",
+                "visuals": [{"src":CASES+"les-catalog.webp","w":1090,"h":806,"alt":"All works catalog with search, subject filters, setting, season and decade refinements, sort options and artwork thumbnails.","caption":"Searchable catalog with refinements expanded. Artwork © the heirs of Les Didier.","markers":[(1,65,5),(2,4,29),(3,77,27)],"mobile_markers":[(1,65,5),(2,15,25),(3,76,27)]}],
+                "notes": [
+                    ("Search the way people remember", "Visitors can search by title, subject or place, even when the exact name of a painting is unfamiliar."),
+                    ("Explore familiar themes", "A controlled taxonomy supports subject, habitat, season and decade browsing without forcing every visitor down the same path."),
+                    ("Keep discovery flexible", "A curated default order balances the collection visually; sorting makes it easy to find recent additions or browse by title or year."),
+                ],
+            },
+            {
+                "title": "Connecting each painting to a bigger story.",
+                "intro": "An artwork record provides more than an image. It preserves known details, connects the work to the artist’s life, and gives visitors meaningful ways to keep exploring.",
+                "layout": "stacked",
+                "visuals": [
+                    {"src":CASES+"les-stamps.webp","w":1090,"h":806,"alt":"The Wisconsin Duck Stamps editorial page tells the story of Les’s three winning stamp designs in 1995, 1998 and 2001.","caption":"Editorial story about the Wisconsin Waterfowl Stamps. Artwork © the heirs of Les Didier.","markers":[(1,83,12)]},
+                    {"src":CASES+"les-metadata.webp","w":972,"h":595,"alt":"The 1995 Wisconsin Duck Stamp artwork record links to the historical stamp story and includes subject, medium, distinction and related discovery links.","caption":"The corresponding catalog record connects the painting to the history and wider collection.","markers":[(2,59,8),(3,63,66)]},
+                ],
+                "notes": [
+                    ("Tell the story behind the work", "The artist biography and Wisconsin Duck Stamps editorial page connect paintings to the experiences, places and conservation work that shaped Les’s life."),
+                    ("Preserve context with care", "Each record has a stable home for its title, known dates, medium and documented distinctions. Uncertain details are qualified rather than invented."),
+                    ("Connect related information", "Linked subjects, habitats, editorial stories and curated related works turn individual records into paths through the collection."),
+                ],
+            },
+            {
+                "title": "Building an archive that can keep growing.",
+                "intro": "A family archive will never be finished. It needed a dependable way to add paintings, memories and corrections without rebuilding the website each time.",
+                "layout": "compact",
+                "visuals": [{"src":CASES+"les-contribution.webp","w":710,"h":1090,"alt":"Artwork-specific contribution form inviting visitors to share a memory, detail or correction and optionally submit a photo and permission to publish it.","caption":"The public contribution form connects new information to a specific painting.","markers":[(1,91,19),(2,94,91)]}],
+                "notes": [
+                    ("Make it easy to contribute", "Every artwork record invites people to share a memory, detail or correction. Contributions carry the associated artwork record so the family knows where they belong."),
+                    ("Keep the family in control", "Submissions go privately to the family for review, with optional permission to share a story or photo. A structured catalog lets new records and corrections flow into the site consistently."),
+                ],
+            },
+        ],
+        "seo_intro": "The archive is built to be discovered by family, art enthusiasts and people researching Les’s work. Findability starts with clear, permanent homes for the artwork and the stories that connect it.",
+        "seo": [
+            ("Structure", "Stable artwork URLs, subject collections, descriptive page titles and internal links create meaningful paths for both visitors and search engines."),
+            ("Content and context", "Descriptive captions, accessible image descriptions, scientific names where known and biographical context make the collection easier to understand and discover."),
+            ("Technical foundations", "Canonical URLs, structured data, a sitemap with artwork images and Google Search Console support search indexing and monitoring."),
+            ("Responsible publication", "The site uses display-size image derivatives, clear artwork copyright credits and targeted AI-training crawler exclusions while allowing ordinary search. These measures limit the exposure of archival originals, not the ability to save a displayed image."),
+        ],
+        "outcome": {
+            "heading": "A living record of a family’s legacy.",
+            "lead": "As of January 2027, the archive documents 125 works across seven curated galleries, with room to grow as the family discovers more artwork and stories.",
+            "quote": "Having all these images in one digital source is awesome!",
+            "attribution": "Family member",
+        },
+        "rights_url": "https://lesdidier.com/rights/",
+        "related": "artislux",
     },
 ]
 
@@ -363,7 +449,7 @@ def render(project, all_projects):
         </section>'''
     seo_parts=""
     for i,(title,body) in enumerate(p["seo"]):
-        example=f'<p class="case-seo-example">{e(p["seo_example"])}</p>' if i==1 and not p.get("seo_discovery") else ""
+        example=f'<p class="case-seo-example">{e(p["seo_example"])}</p>' if i==1 and p.get("seo_example") and not p.get("seo_discovery") else ""
         seo_parts+=f'<li><h3>{e(title)}</h3><p>{e(body)}</p>{example}</li>'
     seo_visual=search_local() if p.get("seo_evidence") else (discovery_preview(p) if p.get("seo_discovery") else (visual(p["seo_visual"]) if p.get("seo_visual") else ""))
     evidence=search_brand() if p.get("seo_evidence") else ""
@@ -372,14 +458,22 @@ def render(project, all_projects):
         testimonial=f'''<section class="testimonial case-testimonial">
           <div class="wrap"><figure><blockquote>“{e(p["quote"])}”</blockquote><figcaption>{img(p["quote_photo"],88,88,"",True)}<div><strong>{e(p["quote_name"])}</strong><span>{e(p["client"])}</span></div></figcaption></figure></div>
         </section>'''
+    outcome=""
+    if p.get("outcome"):
+        o=p["outcome"]
+        rights=(f'<p class="case-rights">Artwork © the heirs of Les Didier. <a href="{e(p["rights_url"],quote=True)}">Rights and reproductions</a>.</p>' if p.get("rights_url") else "")
+        outcome=f'''<section class="band case-outcome"><div class="wrap">
+          <div><h2>{e(o["heading"])}</h2><p>{e(o["lead"])}</p>{rights}</div>
+          <figure><blockquote>“{e(o["quote"])}”</blockquote><figcaption>{e(o["attribution"])}</figcaption></figure>
+        </div></section>'''
     # Use each client's canonical public URL, not its preview deployment.
     live_link=(f'<a class="text-link case-live" href="{e(p["url"],quote=True)}">{e(p["url_label"])} <span aria-hidden="true">↗</span></a>' if p.get("url") else "")
-    body=f'''<article class="case-study" aria-labelledby="case-title">
+    body=f'''<article class="case-study case-study--{e(p["slug"],quote=True)}" aria-labelledby="case-title">
       <section class="case-intro"><div class="wrap">
         <a class="case-back" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
         <div class="case-intro-grid">
           <div>{img(*p["logo"],p["client"],lazy=False,cls="case-client-logo")}<h1 id="case-title">{e(p["headline"][0])}<span>{e(p["headline"][1])}</span></h1><p class="case-summary">{e(p["summary"])}</p>{live_link}</div>
-          <dl class="case-meta"><div><dt>Client</dt><dd>{e(p["client"])}</dd></div><div><dt>Business</dt><dd>{e(p["business"])}</dd></div><div><dt>Scope of work</dt><dd><ul>{scope}</ul></dd></div></dl>
+          <dl class="case-meta"><div><dt>{e(p.get("meta_label","Client"))}</dt><dd>{e(p.get("meta_value",p["client"]))}</dd></div><div><dt>{e(p.get("business_label","Business"))}</dt><dd>{e(p["business"])}</dd></div><div><dt>Scope of work</dt><dd><ul>{scope}</ul></dd></div></dl>
         </div>
       </div></section>
       {feature}
@@ -394,6 +488,7 @@ def render(project, all_projects):
         {evidence}
       </div></section>
       {testimonial}
+      {outcome}
       <section class="band band--mist case-related"><div class="wrap"><h2>Related work</h2><div class="case-related-grid">
         <a class="work-image-link" href="/work/{related["slug"]}/" tabindex="-1" aria-hidden="true">{img(related["thumbnail"],1264,790,related["thumbnail_alt"])}</a>
         <div><p class="project-name">{e(related["client"])}</p><h3><span>{e(related["headline"][0])}</span> <span>{e(related["headline"][1])}</span></h3><p>{e(related["summary"])}</p><a class="text-link" href="/work/{related["slug"]}/">Read the case study <span aria-hidden="true">→</span></a></div>
