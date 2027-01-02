@@ -113,3 +113,7 @@ Do not merge to main until the refresh is approved for production.
 - Keep the related headlines on separate sentence/phrase lines. Render the footer year at build time and refresh it at runtime.
 - Frame client challenges around the business objectives without making unsupported performance claims; ask each client to confirm the challenge copy before launch.
 - Confirm contact form notification delivery with a labeled real submission before production launch; repeat on production after launch.
+
+### Les Didier Archive (personal project)
+
+The third case study at `/work/les-didier/` is a personal family archive, not a paid client engagement. It uses the shared case-study layout without a fabricated before/after or search-ranking claim. Six captures of public archive pages were taken January 2, 2027, and cropped to relevant design decisions; artwork remains credited to the heirs of Les Didier. The observed catalog count (125 works) is dated rather than presented as a live metric. The archive page is unlisted until a Work hub launches: no homepage or related-work links point to it, and it is excluded from the production sitemap and llms.txt with a page-level noindex directive. Keep the personal relationship disclosure to the challenge paragraph; use the documented catalog and gallery counts as the outcome rather than family praise. The artist biography replaces the redundant stamp editorial capture. Review the case study before merging; remove its noindex flag and add appropriate discovery links when the Work hub launches.

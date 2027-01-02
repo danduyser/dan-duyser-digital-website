@@ -428,3 +428,19 @@ button { font: inherit; cursor: pointer; }
   .case-booking-paths { grid-template-columns: 1fr; }
   .case-seo-capture .case-seo-mobile-profile { display: block; margin-top: 8px; }
 }
+
+/* Archive case study presentation. */
+.case-study--les-didier .case-feature .case-visual img { max-height: none; object-fit: contain; }
+.case-layout--compact .case-visuals { width: min(100%, 610px); justify-self: center; }
+.case-outcome > .wrap { display: grid; grid-template-columns: minmax(0,6fr) minmax(0,5fr); align-items: center; gap: var(--space-4); }
+.case-outcome h2 { margin-bottom: var(--space-2); }
+.case-outcome figure { border-left: 3px solid var(--sage); padding-left: var(--space-3); }
+.case-outcome blockquote { color: var(--pine); font-size: clamp(22px,2.3vw,31px); font-weight: var(--weight-medium); line-height: 1.35; }
+.case-outcome figcaption { color: var(--ink-2); font-size: 15px; margin-top: var(--space-1); }
+.case-outcome-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-3); margin: 0; }
+.case-outcome-metrics > div { display: flex; flex-direction: column-reverse; gap: 4px; border-left: 3px solid var(--sage); padding-left: var(--space-2); }
+.case-outcome-metrics dd { font-size: clamp(34px,4.2vw,56px); color: var(--pine); font-weight: var(--weight-heading); line-height: 1.05; margin: 0; }
+.case-outcome-metrics dt { color: var(--ink-2); font-size: 15px; }
+.case-outcome-date { font-size: 14px; color: var(--ink-2); margin-top: var(--space-1); }
+.case-outcome .case-rights { color: var(--ink-2); font-size: 14px; margin-top: var(--space-2); }
+@media (max-width: 820px) { .case-outcome > .wrap { grid-template-columns: 1fr; gap: var(--space-3); } }
