@@ -176,7 +176,7 @@ PROJECTS = [
         "client": "Les Didier Archive",
         "logo": (CASES+"les-client-logo.svg",3124,1031),
         "meta_label": "Project",
-        "meta_value": "Les Didier Archive · Personal project",
+        "meta_value": "Les Didier Archive",
         "noindex": True,  # Unlisted until the Work hub launches.
         "business_label": "Purpose",
         "business": "A public digital archive of the life and work of Wisconsin wildlife artist Les Didier.",
